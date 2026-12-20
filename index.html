@@ -2,669 +2,575 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ubuntu Intelligence — Africa's Intelligence Layer</title>
-<meta name="description" content="Africa's first autonomous AI intelligence system. Financial data, civic intelligence, and development analytics — built by Africans, for 1.4 billion people.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=Space+Mono:wght@400;700&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ubuntu Intelligence | Real problems in Zimbabwe, checked</title>
+<link rel="canonical" href="https://ubuntu-intelligence.vercel.app/">
+<meta property="og:url" content="https://ubuntu-intelligence.vercel.app/">
+<meta property="og:image" content="https://ubuntu-intelligence.vercel.app/assets/site/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="We take one real problem in Zimbabwe at a time, check the facts, and say plainly what we found and what we do not know.">
+<meta property="og:title" content="Ubuntu Intelligence | Real problems in Zimbabwe, checked">
+<meta property="og:description" content="We take one real problem in Zimbabwe at a time, check the facts, and say plainly what we found and what we do not know.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/brand/ubuntu-intelligence-logo-mark.svg"><link rel="apple-touch-icon" href="assets/site/icon-180.png"><meta name="theme-color" content="#0c1217">
+<link rel="stylesheet" href="assets/brand/brand_tokens.css">
 <style>
+@font-face{font-family:"Bricolage Grotesque";font-weight:400 800;font-display:swap;src:url(assets/fonts/bricolage-grotesque.woff2) format("woff2")}
+@font-face{font-family:"Figtree";font-weight:400 800;font-display:swap;src:url(assets/fonts/figtree.woff2) format("woff2")}
+*{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --earth:    #1C1208;
-  --bark:     #2A1A08;
-  --bark2:    #321E0A;
-  --khaki:    #8B6914;
-  --sand:     #C8A96E;
-  --cream:    #F0E6D0;
-  --gold:     #D4A843;
-  --amber:    #F0A500;
-  --cyan:     #00D4FF;
-  --green:    #00FF88;
-  --red:      #FF4455;
-  --dim:      #6B5A3A;
-  --border:   rgba(139,105,20,0.25);
+  --page:#07090b;--panel-strong:#0b1014;--gold-bright:#e1b95d;--cyan-soft:#2cc7d6;
+  --line:rgba(200,169,110,.2);--line-cyan:rgba(0,212,255,.19);--shadow:0 24px 70px rgba(0,0,0,.34);
+  --text:#e2e8f0;--font-body:"Inter",system-ui,sans-serif;--font-heading:"Oswald","Arial Narrow",sans-serif;
+  --font-mono:"IBM Plex Mono",monospace;--gold:#c8a96e;--cyan:#00d4ff;--panel:#0d1117;
+  --muted:#4a5568;--text-dim:#c0cad4
 }
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--earth);color:var(--cream);font-family:'Barlow',sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden}
+body{background:var(--page);color:var(--text);font-family:var(--font-body);font-size:16px;line-height:1.65;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:linear-gradient(rgba(0,212,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,.018) 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(to bottom,black,transparent 78%)}
+a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}button{cursor:pointer}
+.shell{width:min(1360px,calc(100% - 48px));margin-inline:auto}
+.mono{font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.1em}
+.label{font-family:var(--font-mono);font-size:.7rem;line-height:1.4;text-transform:uppercase;letter-spacing:.13em;color:var(--gold)}
+.label.cyan{color:var(--cyan)}
+.section{padding:96px 0;border-top:1px solid rgba(255,255,255,.05)}
+.section-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,520px);gap:48px;align-items:end;margin-bottom:48px}
+.section-title{font-family:var(--font-heading);font-size:clamp(2.8rem,6vw,5.6rem);line-height:.94;text-transform:uppercase;letter-spacing:.015em;color:#f6f4ef}
+.section-copy{font-size:1.1rem;line-height:1.75;color:var(--text-dim)}
+.section-copy strong{color:#fff;font-weight:500}
+.status{display:inline-flex;align-items:center;gap:7px;padding:6px 9px;border:1px solid var(--line);font-family:var(--font-mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.status::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+.status.built{color:var(--cyan);border-color:var(--line-cyan)}
+.status.offline{color:#ff8d70;border-color:rgba(255,141,112,.26)}
+.status.demo{color:#aab4c0;border-color:rgba(170,180,192,.24)}
+.status.manual{color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border:1px solid var(--line);background:transparent;color:#fff;font-family:var(--font-mono);font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;transition:.25s ease}
+.btn:hover,.btn:focus-visible{border-color:var(--cyan);color:var(--cyan);transform:translateY(-2px)}
+.btn.primary{background:var(--gold-bright);border-color:var(--gold-bright);color:#080a0c}
+.btn.primary:hover,.btn.primary:focus-visible{background:#f1ca70;color:#080a0c;border-color:#f1ca70}
+.btn i{width:16px;height:16px}
+.nav{position:fixed;z-index:20;top:0;left:0;right:0;height:92px;border-bottom:1px solid rgba(225,185,93,.16);background:linear-gradient(180deg,rgba(7,9,11,.97),rgba(7,9,11,.9));backdrop-filter:blur(20px)}
+.nav::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(0,212,255,.22),rgba(225,185,93,.18),transparent)}
+.nav-inner{height:100%;display:grid;grid-template-columns:minmax(300px,1fr) auto auto;align-items:center;gap:34px}
+.brand{display:flex;align-items:center;gap:16px;min-width:0}
+.brand-logo{width:244px;max-width:100%;height:auto;display:block;filter:drop-shadow(0 10px 20px rgba(0,0,0,.25))}
+.brand-copy{display:grid;gap:3px;min-width:0}
+.brand-title{font-family:var(--font-body);font-size:clamp(1.35rem,2vw,2rem);font-weight:700;line-height:1;letter-spacing:.03em;text-transform:uppercase;color:#f7f4ee;white-space:nowrap}
+.brand-node{font-family:var(--font-mono);font-size:.73rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.nav-links{display:flex;align-items:center;justify-content:center;gap:26px}
+.nav-links a{font-family:var(--font-body);font-size:.92rem;font-weight:500;letter-spacing:.01em;color:#d0d6dc;transition:color .2s ease,transform .2s ease}
+.nav-links a:hover,.nav-links a:focus-visible{color:#fff;transform:translateY(-1px)}
+.nav-status{display:inline-flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid rgba(225,185,93,.24);border-radius:999px;background:rgba(11,16,20,.72);font-family:var(--font-body);font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#f3f1eb;white-space:nowrap}
+.nav-status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px rgba(0,212,255,.42)}
+.nav-toggle{display:none;background:none;border:1px solid var(--line);color:#fff;width:42px;height:42px}
+.hero{position:relative;min-height:880px;padding-top:92px;display:grid;align-items:center;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,9,11,.98) 0%,rgba(7,9,11,.94) 20%,rgba(7,9,11,.7) 46%,rgba(7,9,11,.3) 72%,rgba(7,9,11,.18) 100%),linear-gradient(180deg,rgba(7,9,11,.45) 0%,rgba(7,9,11,.08) 24%,rgba(7,9,11,.68) 100%);z-index:1;pointer-events:none}
+.hero::after{content:"";position:absolute;inset:92px auto 120px 0;width:min(60%,860px);background:radial-gradient(circle at left center,rgba(7,9,11,.93),rgba(7,9,11,.7) 48%,transparent 100%);z-index:1;pointer-events:none}
+.hero-image{position:absolute;inset:92px 0 0 0;width:100%;height:calc(100% - 92px);object-fit:cover;object-position:center;filter:saturate(.82) contrast(1.1)}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,710px) minmax(430px,520px);gap:104px;align-items:center;padding:98px 0 178px}
+.hero-content{max-width:760px;padding:0;border:0;background:transparent;box-shadow:none;backdrop-filter:none}
+.hero-kicker{display:flex;align-items:center;gap:14px;margin-bottom:24px;font-family:var(--font-body);font-size:.92rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.hero-kicker::after{content:"";width:76px;height:1px;background:linear-gradient(90deg,rgba(225,185,93,.7),transparent)}
+.hero h1{font-family:var(--font-heading);font-size:clamp(5.2rem,8.25vw,9rem);line-height:.88;letter-spacing:0;text-transform:uppercase;color:#f4f2ed;max-width:720px;text-shadow:0 18px 50px rgba(0,0,0,.28)}
+.hero h1 span{display:block;color:var(--gold-bright)}
+.hero-copy{max-width:650px;margin-top:30px;color:#d5dbe2;font-size:1.22rem;line-height:1.72}
+.hero-actions{display:flex;flex-wrap:wrap;gap:16px;margin-top:38px}
+.hero-link{display:inline-flex;align-items:center;gap:10px;margin-top:16px;font-size:1rem;font-weight:500;color:#e0bd69}
+.hero-link i{width:16px;height:16px}
+.node-card{align-self:center;justify-self:end;width:min(100%,500px);margin-top:54px;padding:38px 38px 30px;background:linear-gradient(160deg,rgba(8,12,15,.92),rgba(8,12,15,.8));border:1px solid rgba(0,212,255,.28);box-shadow:0 32px 90px rgba(0,0,0,.42);backdrop-filter:blur(18px)}
+.node-card-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.node-card h2{font-family:var(--font-heading);font-size:2.5rem;line-height:.94;text-transform:uppercase;letter-spacing:.025em;color:#fff}
+.node-card p{margin-top:14px;font-size:1rem;line-height:1.75;color:#ced5dc}
+.node-status-list{display:grid;gap:12px;margin-top:24px;padding-top:18px;border-top:1px solid rgba(255,255,255,.08)}
+.node-status-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;font-size:.98rem}
+.node-status-row span:first-child{color:#f1f3f5}
+.node-status-row span:last-child{color:var(--cyan);font-weight:500}
+.signal-map{height:180px;position:relative;margin-top:26px;border-top:1px solid var(--line-cyan);background:radial-gradient(circle at 62% 52%,rgba(0,212,255,.2),transparent 17%),linear-gradient(rgba(0,212,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,.04) 1px,transparent 1px);background-size:auto,30px 30px,30px 30px;overflow:hidden}
+.signal-map::before,.signal-map::after{content:"";position:absolute;border:1px solid var(--cyan);border-radius:50%;left:62%;top:52%;transform:translate(-50%,-50%)}
+.signal-map::before{width:46px;height:46px;opacity:.5}.signal-map::after{width:9px;height:9px;background:var(--cyan);box-shadow:0 0 25px var(--cyan)}
+.signal-line{position:absolute;height:1px;background:linear-gradient(90deg,transparent,var(--cyan));transform-origin:right center;opacity:.35}
+.signal-line.one{width:130px;left:13%;top:25%;transform:rotate(17deg)}.signal-line.two{width:150px;left:20%;top:72%;transform:rotate(-16deg)}
+.truth-rail{position:absolute;z-index:3;left:0;right:0;bottom:0;border-top:1px solid var(--line);border-bottom:1px solid rgba(255,255,255,.06);background:rgba(7,9,11,.86);backdrop-filter:blur(14px)}
+.truth-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.truth-item{display:flex;gap:14px;align-items:center;padding:21px 22px;border-right:1px solid rgba(255,255,255,.06)}
+.truth-item:last-child{border-right:0}.truth-item i{width:19px;color:var(--cyan)}
+.truth-item strong{display:block;font-family:var(--font-mono);font-size:.67rem;letter-spacing:.09em;text-transform:uppercase;color:#fff}
+.truth-item span{display:block;margin-top:3px;color:var(--text-dim);font-size:.78rem}
+.focus-layout{display:grid;grid-template-columns:1.25fr .75fr;gap:24px}
+.focus-card{position:relative;min-height:480px;padding:38px;border:1px solid rgba(200,169,110,.24);background:linear-gradient(140deg,rgba(17,24,32,.96),rgba(8,11,14,.9));overflow:hidden;box-shadow:var(--shadow)}
+.focus-card::after{content:"";position:absolute;width:420px;height:420px;border:1px solid rgba(0,212,255,.12);border-radius:50%;right:-180px;bottom:-230px;box-shadow:0 0 0 60px rgba(0,212,255,.025),0 0 0 120px rgba(0,212,255,.015)}
+.focus-card h3{max-width:700px;margin-top:40px;font-family:var(--font-heading);font-size:clamp(2.8rem,5vw,5rem);line-height:.95;text-transform:uppercase;color:#fff}
+.focus-card p{max-width:650px;margin-top:20px;color:#aeb7c2;font-size:1.05rem}
+.focus-meta{position:absolute;bottom:34px;left:38px;right:38px;display:flex;justify-content:space-between;gap:24px;padding-top:18px;border-top:1px solid var(--line-cyan)}
+.focus-meta span{font-family:var(--font-mono);font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan)}
+.focus-side{display:grid;gap:24px}
+.mini-panel{padding:28px;border:1px solid rgba(255,255,255,.09);background:linear-gradient(145deg,#0d1117,#090d11)}
+.mini-panel i{color:var(--gold);width:24px;height:24px}.mini-panel h4{margin-top:22px;font-family:var(--font-heading);font-size:1.7rem;text-transform:uppercase;color:#fff}
+.mini-panel p{margin-top:8px;color:var(--text-dim);font-size:.9rem}
+.pipeline{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:0;margin-top:44px;border:1px solid rgba(0,212,255,.26);background:linear-gradient(180deg,#0d1117,#090d11)}
+.pipe-step{position:relative;min-height:190px;padding:25px 18px;border-right:1px solid rgba(255,255,255,.07)}
+.pipe-step:last-child{border-right:0}.pipe-step:not(:last-child)::after{content:"";position:absolute;right:-5px;top:44px;width:9px;height:9px;border-top:1px solid var(--cyan);border-right:1px solid var(--cyan);transform:rotate(45deg);z-index:2;background:var(--panel)}
+.pipe-num{font-family:var(--font-mono);font-size:.61rem;color:var(--muted)}.pipe-step i{display:block;margin-top:22px;width:23px;height:23px;color:var(--cyan)}
+.pipe-step h3{margin-top:17px;font-family:var(--font-heading);font-size:1.3rem;line-height:1;text-transform:uppercase;color:#fff}.pipe-step p{margin-top:9px;color:#7f8b99;font-size:.75rem;line-height:1.5}
+.agents-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.agent-card{position:relative;min-height:300px;padding:28px;border:1px solid rgba(255,255,255,.09);background:linear-gradient(145deg,var(--panel),#090d11);overflow:hidden;transition:.25s ease}
+.agent-card:nth-child(3n+1){border-top-color:rgba(200,169,110,.42)}.agent-card:nth-child(3n+2){border-top-color:rgba(0,212,255,.36)}.agent-card:nth-child(3n){border-top-color:rgba(255,255,255,.18)}
+.agent-card:hover{border-color:var(--line-cyan);transform:translateY(-4px)}
+.agent-card::after{content:"";position:absolute;width:160px;height:160px;right:-80px;top:-80px;border:1px solid rgba(0,212,255,.1);border-radius:50%}
+.agent-top{display:flex;align-items:start;justify-content:space-between;gap:16px}.agent-icon{width:48px;height:48px;display:grid;place-items:center;border:1px solid var(--line-cyan);color:var(--cyan)}
+.agent-icon i{width:22px;height:22px}.agent-card h3{margin-top:35px;font-family:var(--font-heading);font-size:2.2rem;line-height:1;text-transform:uppercase;color:#fff}
+.agent-role{margin-top:5px;font-family:var(--font-mono);font-size:.65rem;text-transform:uppercase;letter-spacing:.09em;color:var(--gold)}
+.agent-card p{margin-top:18px;color:var(--text-dim);font-size:.88rem}
+.investigation-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08)}
+.investigation{min-height:330px;padding:27px 24px;background:#0a0e12;display:flex;flex-direction:column}
+.investigation i{color:var(--gold);width:23px}.investigation h3{margin-top:48px;font-family:var(--font-heading);font-size:1.8rem;line-height:1.05;text-transform:uppercase;color:#fff}
+.investigation p{margin-top:12px;color:var(--text-dim);font-size:.84rem}.investigation .status{margin-top:auto;align-self:start}
+.evidence{background:radial-gradient(circle at 82% 12%,rgba(0,212,255,.07),transparent 34%),linear-gradient(180deg,#0a0e12,#07090b)}
+.evidence-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px;align-items:start}
+.evidence-list{border-top:1px solid var(--line)}
+.evidence-row{display:grid;grid-template-columns:56px 1fr;gap:20px;padding:25px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.evidence-num{font-family:var(--font-heading);font-size:1.8rem;color:var(--gold)}
+.evidence-row h3{font-family:var(--font-heading);font-size:1.45rem;text-transform:uppercase;color:#fff}.evidence-row p{margin-top:5px;color:var(--text-dim);font-size:.9rem}
+.standard-panel{padding:38px;border:1px solid var(--line-cyan);background:radial-gradient(circle at 100% 0%,rgba(0,212,255,.08),transparent 42%),var(--panel)}
+.standard-panel h3{font-family:var(--font-heading);font-size:clamp(2.7rem,5vw,4.8rem);line-height:.95;text-transform:uppercase;color:#fff}.standard-panel h3 span{color:var(--gold)}
+.standard-panel p{margin-top:24px;color:#aeb7c2;font-size:1rem}.standard-note{margin-top:42px;padding:20px;border-left:2px solid var(--gold);background:rgba(200,169,110,.05);color:#d7d9da}
+.build-layout{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.build-col{padding:26px;border-top:2px solid var(--muted);background:linear-gradient(145deg,#0d1117,#090d11)}
+.build-col.built{border-color:var(--cyan)}.build-col.manual{border-color:var(--gold)}.build-col.review{border-color:#ff8d70}
+.build-col h3{font-family:var(--font-heading);font-size:1.6rem;text-transform:uppercase;color:#fff}.build-col ul{list-style:none;margin-top:20px}
+.build-col li{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06);color:var(--text-dim);font-size:.86rem}
+.submit-section{position:relative;overflow:hidden}.submit-section::after{content:"AFRICA";position:absolute;right:-20px;bottom:-85px;font-family:var(--font-heading);font-size:20vw;line-height:1;color:rgba(200,169,110,.025);pointer-events:none}
+.submit-layout{position:relative;z-index:1;display:grid;grid-template-columns:.75fr 1.25fr;gap:70px;align-items:start}
+.submit-copy h2{font-family:var(--font-heading);font-size:clamp(3.4rem,7vw,6.5rem);line-height:.9;text-transform:uppercase;color:#fff}.submit-copy h2 span{color:var(--gold)}
+.submit-copy p{margin-top:24px;color:var(--text-dim);font-size:1.02rem}.submit-truth{margin-top:30px;padding:18px;border:1px solid rgba(255,141,112,.22);color:#c7c9cc;font-size:.84rem}
+.problem-form{padding:32px;border:1px solid var(--line);background:var(--panel);display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{display:grid;gap:7px}.field.full{grid-column:1/-1}.field label{font-family:var(--font-mono);font-size:.63rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.field input,.field textarea{width:100%;border:1px solid rgba(255,255,255,.1);background:#080b0e;color:#fff;padding:13px 14px;outline:none}
+.field textarea{min-height:150px;resize:vertical}.field input:focus,.field textarea:focus{border-color:var(--cyan)}
+.form-actions{grid-column:1/-1;display:flex;align-items:center;gap:18px;flex-wrap:wrap}.form-note{font-size:.75rem;color:var(--text-dim)}
+.form-message{grid-column:1/-1;display:none;padding:12px;border:1px solid var(--line-cyan);color:var(--cyan);font-size:.82rem}
+footer{border-top:1px solid var(--line);background:#06080a}.footer-main{display:grid;grid-template-columns:1.2fr .8fr .8fr;gap:50px;padding:56px 0}
+.footer-logo{width:280px}.footer-mission{margin-top:20px;max-width:480px;color:var(--text-dim);font-size:.9rem}.footer-col h3{font-family:var(--font-mono);font-size:.66rem;text-transform:uppercase;letter-spacing:.1em;color:var(--gold)}
+.footer-links{list-style:none;margin-top:16px}.footer-links li{margin-top:8px}.footer-links a{color:var(--text-dim);font-size:.86rem}.footer-links a:hover{color:var(--cyan)}
+.disclaimer{padding:24px 0;border-top:1px solid rgba(255,255,255,.06);display:flex;justify-content:space-between;gap:30px;color:#77818d;font-size:.75rem}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.16,1,.3,1)}.reveal.visible{opacity:1;transform:none}
 
-/* ── NOISE TEXTURE ── */
-body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:999;opacity:.025;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* -- Hero entrance: staggered on load, not on-scroll -- */
+.hero-kicker,.hero h1,.hero-copy,.hero-actions,.hero-link{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+.hero-kicker{transition-delay:.05s}.hero h1{transition-delay:.16s}.hero-copy{transition-delay:.32s}.hero-actions{transition-delay:.46s}.hero-link{transition-delay:.56s}
+.node-card{opacity:0;transform:translateX(28px);transition:opacity .9s cubic-bezier(.16,1,.3,1) .4s,transform .9s cubic-bezier(.16,1,.3,1) .4s}
+body.loaded .hero-kicker,body.loaded .hero h1,body.loaded .hero-copy,body.loaded .hero-actions,body.loaded .hero-link,body.loaded .node-card{opacity:1;transform:none}
 
-/* ── TYPE SYSTEM ── */
-.bebas{font-family:'Bebas Neue',sans-serif;letter-spacing:.03em}
-.serif{font-family:'DM Serif Display',serif}
-.mono{font-family:'Space Mono',monospace}
+/* -- Alive signals: pulsing status + signal map -- */
+@keyframes pulse-glow{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(1.25)}}
+.status::before,.nav-status::before{animation:pulse-glow 2.2s ease-in-out infinite}
+.signal-map::after{animation:pulse-glow 1.8s ease-in-out infinite}
 
-/* ── LAYOUT ── */
-.container{max-width:1280px;margin:0 auto;padding:0 2rem;position:relative;z-index:1}
-.section{padding:6rem 0}
+/* -- Cascading reveals within a single section -- */
+.pipeline .pipe-step,.evidence-list .evidence-row{opacity:0;transform:translateY(16px);transition:opacity .55s cubic-bezier(.16,1,.3,1),transform .55s cubic-bezier(.16,1,.3,1)}
+.pipeline.visible .pipe-step,.evidence-list.visible .evidence-row{opacity:1;transform:none}
+.pipeline.visible .pipe-step:nth-child(1){transition-delay:.02s}.pipeline.visible .pipe-step:nth-child(2){transition-delay:.08s}
+.pipeline.visible .pipe-step:nth-child(3){transition-delay:.14s}.pipeline.visible .pipe-step:nth-child(4){transition-delay:.2s}
+.pipeline.visible .pipe-step:nth-child(5){transition-delay:.26s}.pipeline.visible .pipe-step:nth-child(6){transition-delay:.32s}
+.pipeline.visible .pipe-step:nth-child(7){transition-delay:.38s}.pipeline.visible .pipe-step:nth-child(8){transition-delay:.44s}
+.evidence-list.visible .evidence-row:nth-child(1){transition-delay:.02s}.evidence-list.visible .evidence-row:nth-child(2){transition-delay:.1s}
+.evidence-list.visible .evidence-row:nth-child(3){transition-delay:.18s}.evidence-list.visible .evidence-row:nth-child(4){transition-delay:.26s}
+.evidence-list.visible .evidence-row:nth-child(5){transition-delay:.34s}
 
-/* ── REVEAL ── */
-.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
-.reveal.visible{opacity:1;transform:translateY(0)}
-.reveal-delay-1{transition-delay:.15s}
-.reveal-delay-2{transition-delay:.3s}
-.reveal-delay-3{transition-delay:.45s}
+/* -- Hover micro-interactions -- */
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.18) 50%,transparent 70%);transform:translateX(-120%);transition:transform .6s ease}
+.btn:hover::after{transform:translateX(120%)}
+.agent-icon,.investigation i{transition:transform .35s cubic-bezier(.34,1.56,.64,1),color .25s ease}
+.agent-card:hover .agent-icon{transform:scale(1.12) rotate(-4deg)}
+.investigation:hover i{transform:translateY(-3px) scale(1.08);color:var(--cyan)}
+.mini-panel,.focus-card{transition:transform .35s cubic-bezier(.16,1,.3,1),border-color .35s ease,box-shadow .35s ease}
+.mini-panel:hover{transform:translateY(-5px);border-color:var(--line-cyan);box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.focus-card:hover{transform:translateY(-4px);box-shadow:0 30px 80px rgba(0,0,0,.4)}
 
-/* ══════════════════════════════════════
-   NAV
-══════════════════════════════════════ */
-nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;backdrop-filter:blur(24px);background:rgba(28,18,8,.88);border-bottom:1px solid var(--border)}
-.nav-logo{display:flex;align-items:center;gap:.75rem;text-decoration:none}
-.nav-logo-text{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--gold);letter-spacing:.06em}
-.nav-live{display:flex;align-items:center;gap:.35rem;font-family:'Space Mono',monospace;font-size:.6rem;color:var(--green);letter-spacing:.1em;text-transform:uppercase;background:rgba(0,255,136,.08);border:1px solid rgba(0,255,136,.2);padding:.2rem .55rem;border-radius:2px}
-.live-dot{width:5px;height:5px;border-radius:50%;background:var(--green);animation:blink 1.4s ease infinite;flex-shrink:0}
-@keyframes blink{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(0,255,136,.4)}50%{opacity:.5;box-shadow:0 0 0 5px rgba(0,255,136,0)}}
-.nav-links{display:flex;gap:1.8rem;list-style:none}
-.nav-links a{font-family:'Space Mono',monospace;font-size:.68rem;color:var(--dim);text-decoration:none;letter-spacing:.1em;text-transform:uppercase;transition:color .2s}
-.nav-links a:hover{color:var(--gold)}
-.nav-cta{font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--earth);background:var(--gold);border:none;padding:.5rem 1.2rem;border-radius:2px;cursor:pointer;text-decoration:none;transition:background .2s;font-weight:700}
-.nav-cta:hover{background:var(--amber)}
+/* -- Typography refinement within the locked system -- */
+.section-title,.hero h1,.focus-card h3,.standard-panel h3,.submit-copy h2,.node-card h2{text-wrap:balance}
+.evidence-num,.pipe-num,.node-status-row span:last-child{font-variant-numeric:tabular-nums}
 
-/* ══════════════════════════════════════
-   HERO
-══════════════════════════════════════ */
-.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;padding:8rem 0 4rem;position:relative;overflow:hidden}
-
-/* background grid lines */
-.hero-bg{position:absolute;inset:0;z-index:0;background-image:linear-gradient(rgba(212,168,67,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(212,168,67,.05) 1px,transparent 1px);background-size:64px 64px}
-.hero-glow{position:absolute;width:800px;height:800px;border-radius:50%;background:radial-gradient(circle,rgba(212,168,67,.06) 0%,rgba(0,212,255,.03) 50%,transparent 70%);top:50%;right:-10%;transform:translateY(-50%);animation:hglow 8s ease-in-out infinite}
-@keyframes hglow{0%,100%{opacity:.6;transform:translateY(-50%) scale(1)}50%{opacity:1;transform:translateY(-52%) scale(1.05)}}
-
-.hero-left{position:relative;z-index:1}
-.hero-tag{font-family:'Space Mono',monospace;font-size:.65rem;color:var(--cyan);letter-spacing:.2em;text-transform:uppercase;display:flex;align-items:center;gap:.6rem;margin-bottom:1.2rem;opacity:0;animation:fadeUp .8s ease forwards .2s}
-.hero-tag::before{content:'';width:28px;height:1px;background:var(--cyan)}
-.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(5rem,10vw,9rem);line-height:.92;letter-spacing:.02em;color:var(--cream);opacity:0;animation:fadeUp .8s ease forwards .4s}
-.hero h1 .gold{color:var(--gold)}
-.hero h1 .amber{color:var(--amber)}
-.hero-sub{font-family:'DM Serif Display',serif;font-size:1.4rem;color:var(--sand);font-style:italic;line-height:1.5;margin:1.5rem 0 2rem;max-width:480px;opacity:0;animation:fadeUp .8s ease forwards .6s}
-.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;opacity:0;animation:fadeUp .8s ease forwards .8s}
-.btn-primary{font-family:'Space Mono',monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;background:var(--gold);color:var(--earth);border:none;padding:.85rem 2rem;border-radius:2px;cursor:pointer;text-decoration:none;font-weight:700;transition:all .2s;display:inline-flex;align-items:center;gap:.5rem}
-.btn-primary:hover{background:var(--amber);transform:translateY(-2px)}
-.btn-outline{font-family:'Space Mono',monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;background:transparent;color:var(--sand);border:1px solid var(--border);padding:.85rem 2rem;border-radius:2px;cursor:pointer;text-decoration:none;transition:all .2s;display:inline-flex;align-items:center;gap:.5rem}
-.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
-
-/* Hero stats */
-.hero-stats{display:flex;gap:2rem;margin-top:2.5rem;opacity:0;animation:fadeUp .8s ease forwards 1s}
-.hstat{border-left:2px solid var(--khaki);padding-left:1rem}
-.hstat-num{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--gold);line-height:1}
-.hstat-label{font-family:'Space Mono',monospace;font-size:.6rem;color:var(--dim);letter-spacing:.1em;text-transform:uppercase;margin-top:.15rem}
-
-/* Hero terminal */
-.hero-right{position:relative;z-index:1;opacity:0;animation:fadeUp .8s ease forwards .5s}
-.terminal{background:var(--bark);border:1px solid var(--border);border-radius:4px;overflow:hidden}
-.terminal-header{background:rgba(0,0,0,.3);padding:.6rem 1rem;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)}
-.terminal-dots{display:flex;gap:.4rem}
-.tdot{width:10px;height:10px;border-radius:50%}
-.tdot-r{background:#FF5F57}
-.tdot-y{background:#FEBC2E}
-.tdot-g{background:#28C840}
-.terminal-title{font-family:'Space Mono',monospace;font-size:.65rem;color:var(--dim);letter-spacing:.08em}
-.terminal-badge{font-family:'Space Mono',monospace;font-size:.6rem;color:var(--green);background:rgba(0,255,136,.1);border:1px solid rgba(0,255,136,.2);padding:.15rem .5rem;border-radius:2px}
-.terminal-body{padding:1rem}
-.t-pair{display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem}
-.t-pair-name{font-family:'Space Mono',monospace;font-size:.8rem;color:var(--sand);font-weight:700}
-.t-pair-price{font-family:'Space Mono',monospace;font-size:.85rem;color:var(--amber);font-weight:700}
-.t-pair-change{font-family:'Space Mono',monospace;font-size:.72rem}
-.up{color:var(--green)}
-.down{color:var(--red)}
-.chart-wrap{height:180px;margin-bottom:1rem}
-.t-stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;border-top:1px solid var(--border);padding-top:.75rem}
-.t-stat{text-align:center}
-.t-stat-label{font-family:'Space Mono',monospace;font-size:.55rem;color:var(--dim);letter-spacing:.08em;text-transform:uppercase}
-.t-stat-value{font-family:'Space Mono',monospace;font-size:.78rem;color:var(--sand);font-weight:700;margin-top:.15rem}
-
-@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-
-/* ══════════════════════════════════════
-   TICKER
-══════════════════════════════════════ */
-.ticker{background:var(--bark2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:.75rem 0;overflow:hidden;position:relative;z-index:1}
-.ticker-inner{display:flex;gap:3rem;animation:ticker 28s linear infinite;white-space:nowrap;width:max-content}
-.ticker-inner:hover{animation-play-state:paused}
-.tick-item{display:flex;align-items:center;gap:.75rem;font-family:'Space Mono',monospace;font-size:.75rem}
-.tick-pair{color:var(--sand);font-weight:700}
-.tick-price{color:var(--amber)}
-.tick-sep{color:var(--khaki);font-size:.5rem}
-@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-
-/* ══════════════════════════════════════
-   INTELLIGENCE SECTION
-══════════════════════════════════════ */
-.intel-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:3rem;align-items:start}
-.chart-cards{display:flex;flex-direction:column;gap:1rem}
-.chart-card{background:var(--bark);border:1px solid var(--border);padding:1.25rem;border-radius:2px;transition:border-color .3s}
-.chart-card:hover{border-color:var(--khaki)}
-.cc-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem}
-.cc-pair{font-family:'Space Mono',monospace;font-size:.82rem;color:var(--sand);font-weight:700}
-.cc-price{font-family:'Space Mono',monospace;font-size:.9rem;color:var(--amber);font-weight:700}
-.cc-change{font-family:'Space Mono',monospace;font-size:.7rem}
-.cc-chart{height:70px}
-
-/* Agents list */
-.agents-list{display:flex;flex-direction:column;gap:.6rem}
-.agent-item{background:var(--bark);border:1px solid var(--border);padding:1rem 1.25rem;display:flex;align-items:center;gap:1rem;border-radius:2px;transition:border-color .3s,background .3s}
-.agent-item:hover{border-color:var(--khaki);background:var(--bark2)}
-.agent-num{font-family:'Space Mono',monospace;font-size:.65rem;color:var(--khaki);width:28px;flex-shrink:0}
-.agent-info{flex:1}
-.agent-name{font-family:'Space Mono',monospace;font-size:.78rem;color:var(--gold);font-weight:700;letter-spacing:.04em}
-.agent-desc{font-size:.78rem;color:var(--dim);margin-top:.15rem}
-.agent-badge{font-family:'Space Mono',monospace;font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;padding:.2rem .55rem;border-radius:2px;white-space:nowrap}
-.badge-live{color:var(--green);background:rgba(0,255,136,.08);border:1px solid rgba(0,255,136,.2)}
-.badge-build{color:var(--cyan);background:rgba(0,212,255,.06);border:1px solid rgba(0,212,255,.15)}
-.badge-plan{color:var(--dim);background:rgba(139,105,20,.1);border:1px solid var(--border)}
-
-/* ══════════════════════════════════════
-   SECTION LABELS
-══════════════════════════════════════ */
-.slabel{font-family:'Space Mono',monospace;font-size:.65rem;color:var(--cyan);letter-spacing:.18em;text-transform:uppercase;display:flex;align-items:center;gap:.75rem;margin-bottom:1rem}
-.slabel::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(0,212,255,.3),transparent);max-width:120px}
-.section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,5vw,4.5rem);color:var(--cream);line-height:1;letter-spacing:.02em}
-.section-title .g{color:var(--gold)}
-
-/* ══════════════════════════════════════
-   AICIS PIPELINE
-══════════════════════════════════════ */
-.aicis-section{background:linear-gradient(180deg,var(--earth) 0%,var(--bark) 50%,var(--earth) 100%);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-.aicis-inner{display:grid;grid-template-columns:1fr 1.4fr;gap:4rem;align-items:center}
-.pipeline{margin-top:2rem}
-.pipe-steps{display:flex;gap:0;position:relative}
-.pipe-steps::before{content:'';position:absolute;top:22px;left:22px;right:22px;height:1px;background:linear-gradient(90deg,var(--gold),var(--cyan));z-index:0}
-.pipe-step{flex:1;display:flex;flex-direction:column;align-items:center;position:relative;z-index:1}
-.pipe-circle{width:44px;height:44px;border-radius:50%;border:2px solid var(--gold);background:var(--bark);display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-size:.65rem;color:var(--gold);font-weight:700;margin-bottom:.6rem;transition:all .3s}
-.pipe-step:hover .pipe-circle{background:var(--gold);color:var(--earth)}
-.pipe-label{font-family:'Space Mono',monospace;font-size:.58rem;color:var(--sand);letter-spacing:.06em;text-align:center;text-transform:uppercase}
-.pipe-sub{font-size:.68rem;color:var(--dim);text-align:center;margin-top:.2rem;max-width:80px}
-
-/* ══════════════════════════════════════
-   ZIM AWAKENING
-══════════════════════════════════════ */
-.zim-section{background:var(--bark)}
-.zim-header{text-align:center;margin-bottom:3rem}
-.zim-badge{font-family:'Space Mono',monospace;font-size:.65rem;color:var(--green);letter-spacing:.15em;text-transform:uppercase;display:inline-flex;align-items:center;gap:.4rem;background:rgba(0,255,136,.08);border:1px solid rgba(0,255,136,.2);padding:.35rem .85rem;border-radius:2px;margin-bottom:1rem}
-.zim-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
-.zim-card{background:var(--earth);border:1px solid var(--border);padding:2rem;border-radius:2px;position:relative;overflow:hidden;transition:border-color .3s,transform .3s}
-.zim-card:hover{border-color:var(--gold);transform:translateY(-4px)}
-.zim-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--amber));opacity:0;transition:opacity .3s}
-.zim-card:hover::before{opacity:1}
-.zc-icon{font-family:'Space Mono',monospace;font-size:.65rem;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;margin-bottom:1rem;display:flex;align-items:center;gap:.4rem}
-.zc-icon::before{content:'';width:12px;height:1px;background:var(--gold)}
-.zim-card h3{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--cream);letter-spacing:.03em;margin-bottom:.5rem}
-.zim-card p{font-size:.85rem;color:var(--dim);line-height:1.7;margin-bottom:1.25rem}
-.zc-stat{font-family:'Space Mono',monospace}
-.zc-stat-num{font-size:1.6rem;color:var(--amber);font-weight:700;line-height:1}
-.zc-stat-label{font-size:.6rem;color:var(--dim);letter-spacing:.08em;text-transform:uppercase;margin-top:.15rem}
-
-/* ══════════════════════════════════════
-   STORY / ABOUT
-══════════════════════════════════════ */
-.story-section{border-top:1px solid var(--border)}
-.story-inner{display:grid;grid-template-columns:1fr 1.2fr;gap:5rem;align-items:start}
-.story-quote{border-left:3px solid var(--gold);padding:1.5rem 0 1.5rem 2rem;margin:2rem 0}
-.story-quote p{font-family:'DM Serif Display',serif;font-size:1.8rem;color:var(--cream);font-style:italic;line-height:1.4}
-.story-quote cite{display:block;font-family:'Space Mono',monospace;font-size:.68rem;color:var(--gold);letter-spacing:.1em;margin-top:.75rem;font-style:normal;text-transform:uppercase}
-.story-body p{color:var(--dim);line-height:1.85;margin-bottom:1rem;font-size:.95rem}
-.story-journey{display:flex;align-items:center;gap:.75rem;margin-top:1.5rem;font-family:'Space Mono',monospace;font-size:.75rem;color:var(--sand)}
-.journey-dot{width:6px;height:6px;border-radius:50%;background:var(--gold)}
-.journey-arrow{color:var(--khaki)}
-
-/* ══════════════════════════════════════
-   CTA
-══════════════════════════════════════ */
-.cta-section{padding:6rem 0;text-align:center;position:relative;overflow:hidden;border-top:1px solid var(--border)}
-.cta-glow{position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(212,168,67,.08) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%)}
-.cta-section h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,7vw,6rem);color:var(--cream);line-height:1;letter-spacing:.02em;position:relative;z-index:1}
-.cta-section h2 .amber{color:var(--amber)}
-.cta-sub{font-family:'DM Serif Display',serif;font-size:1.2rem;color:var(--sand);font-style:italic;margin:1rem 0 2.5rem;position:relative;z-index:1}
-.cta-buttons{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;position:relative;z-index:1}
-
-/* ══════════════════════════════════════
-   FOOTER
-══════════════════════════════════════ */
-footer{padding:2.5rem 0;border-top:1px solid var(--border);background:var(--bark)}
-.footer-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
-.footer-brand{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--gold);letter-spacing:.06em}
-.footer-copy{font-family:'Space Mono',monospace;font-size:.62rem;color:var(--dim);text-align:center}
-.footer-disclaimer{font-family:'Space Mono',monospace;font-size:.58rem;color:var(--dim);opacity:.6}
-.footer-links{display:flex;gap:1.5rem;list-style:none}
-.footer-links a{font-family:'Space Mono',monospace;font-size:.65rem;color:var(--dim);text-decoration:none;letter-spacing:.06em;transition:color .2s}
-.footer-links a:hover{color:var(--gold)}
-
-/* ══════════════════════════════════════
-   RESPONSIVE
-══════════════════════════════════════ */
-@media(max-width:960px){
-  .hero{grid-template-columns:1fr;padding-top:7rem}
-  .hero-right{display:none}
-  .intel-grid,.aicis-inner,.story-inner{grid-template-columns:1fr;gap:2rem}
-  .zim-cards{grid-template-columns:1fr}
-  .nav-links{display:none}
-  .hero h1{font-size:5rem}
-  .pipe-steps{flex-direction:column;gap:1rem}
-  .pipe-steps::before{display:none}
+@media(max-width:1120px){
+  .nav{height:84px}.nav-inner{grid-template-columns:minmax(0,1fr) auto auto}.brand-logo{width:220px}.nav-status{display:none}.nav-links{display:none}.nav-links.open{position:absolute;display:grid;top:84px;left:24px;right:24px;padding:22px;background:#0a0e12;border:1px solid var(--line);gap:14px}.nav-toggle{display:grid;place-items:center}
+  .hero-grid{grid-template-columns:1fr;gap:42px}.hero-content{padding:28px 28px 30px}.node-card{margin-top:0;justify-self:start}.focus-layout,.evidence-layout,.submit-layout{grid-template-columns:1fr}.pipeline{grid-template-columns:repeat(4,1fr)}.pipe-step:nth-child(4){border-right:0}.agents-grid{grid-template-columns:repeat(2,1fr)}.investigation-grid{grid-template-columns:repeat(2,1fr)}.build-layout{grid-template-columns:repeat(2,1fr)}
 }
-@media(max-width:600px){
-  .hero h1{font-size:4rem}
-  .hero-stats{flex-wrap:wrap;gap:1.2rem}
+@media(max-width:720px){
+  .shell{width:min(100% - 32px,1360px)}.section{padding:68px 0}.nav{height:78px}.nav-inner{grid-template-columns:minmax(0,1fr) auto}.brand{gap:12px}.brand-logo{width:178px}.brand-title{font-size:1rem;line-height:1.05;white-space:normal}.brand-node{font-size:.61rem;letter-spacing:.16em}.section-head{grid-template-columns:1fr;gap:20px;margin-bottom:32px}
+  .hero{min-height:860px;padding-top:78px}.hero::after{inset:78px 0 160px 0;width:auto;background:linear-gradient(180deg,rgba(7,9,11,.76),rgba(7,9,11,.35) 45%,transparent)}.hero-grid{padding:46px 0 150px;min-width:0;gap:28px}.hero-content{padding:22px 0 0;border:0;background:none;box-shadow:none;backdrop-filter:none}.hero h1{max-width:100%;font-size:clamp(3.65rem,16.5vw,5.2rem);line-height:.9;overflow-wrap:anywhere}.hero-copy{font-size:1.05rem;max-width:100%}.hero-kicker{font-size:.78rem;letter-spacing:.13em}.hero-image{object-position:66% center}.hero::before{background:linear-gradient(90deg,#07090b 0%,rgba(7,9,11,.94) 62%,rgba(7,9,11,.48) 100%),linear-gradient(0deg,#07090b 0%,transparent 45%)}
+  .hero-actions{gap:12px}.hero-actions .btn{width:100%}.node-card{width:100%;padding:24px;margin-top:0}.node-card h2{font-size:2rem}.node-card p,.node-status-row{font-size:.93rem}
+  .truth-grid{grid-template-columns:1fr 1fr}.truth-item:nth-child(2){border-right:0}.truth-item{padding:15px 8px}.truth-item span{font-size:.66rem}.focus-card{padding:26px;min-height:500px}.focus-meta{left:26px;right:26px;display:grid}.pipeline{grid-template-columns:repeat(2,1fr)}.pipe-step:nth-child(even){border-right:0}
+  .agents-grid,.investigation-grid,.build-layout{grid-template-columns:1fr}.problem-form{grid-template-columns:1fr;padding:23px}.field{grid-column:1/-1}.footer-main{grid-template-columns:1fr}.disclaimer{display:grid}.section-title{font-size:3.4rem}
 }
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal,.hero-kicker,.hero h1,.hero-copy,.hero-actions,.hero-link,.node-card,.pipeline .pipe-step,.evidence-list .evidence-row{opacity:1;transform:none}}
+
+/* -- 2026-12-19: real work -- */
+.ic{display:inline-block;width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.truth-item .ic,.mini-panel .ic,.pipe-step .ic{color:var(--cyan)}.mini-panel .ic{color:var(--gold);width:24px;height:24px}.pipe-step .ic{display:block;margin-top:22px;width:23px;height:23px}
+.btn .ic,.hero-link .ic{width:16px;height:16px}
+.node-card h2{margin-top:2px}.node-card .money{display:block;width:100%;height:auto;margin-top:22px}
+.node-status-row span:last-child{color:#fff;font-weight:600}.node-status-row .sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:11px}
+.node-card .fine{font-size:.8rem;line-height:1.55;color:var(--text-dim)}.node-card .btn{margin-top:20px}
+.work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.work{display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.1);background:linear-gradient(145deg,#0d1117,#090d11);transition:border-color .25s ease}
+.work:hover{border-color:var(--line-cyan)}.work img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-bottom:1px solid rgba(255,255,255,.07)}
+.work-body{display:flex;flex-direction:column;flex:1;padding:26px}.work h3{margin-top:12px;font-family:var(--font-heading);font-size:1.8rem;line-height:1.08;text-transform:uppercase;color:#fff;text-wrap:balance}
+.work p{margin:12px 0 22px;color:#aeb7c2;font-size:.98rem}.links{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px 20px}
+.links a{display:inline-flex;align-items:center;min-height:44px;color:var(--cyan);font-weight:600;font-size:.95rem;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(0,212,255,.35)}.links a:hover{text-decoration-color:var(--cyan)}
+.ask{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}.ask .section-copy{margin-top:22px;max-width:none}.ask .hero-actions{margin-top:28px}
+.prices{list-style:none;border:1px solid var(--line);background:var(--panel);padding:10px 30px}.prices li{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0;border-bottom:1px solid rgba(255,255,255,.07);font-weight:600;font-size:1.15rem;color:#fff}.prices li:last-child{border-bottom:0}
+.prices b{flex:none;padding:8px 20px;border:2px dashed var(--gold);border-radius:10px;font-family:var(--font-heading);font-weight:600;font-size:1.4rem;line-height:1.2;color:var(--gold)}
+.promise{list-style:none;margin-top:24px}.promise li{padding:16px 0;border-top:1px solid rgba(255,255,255,.08);color:#d7d9da}
+.pipeline.six{grid-template-columns:repeat(6,minmax(0,1fr))}.pipe-step p{color:var(--text-dim);font-size:.86rem}.pipe-num{color:var(--text-dim)}
+.btn{font-size:.85rem!important}.truth-item strong{font-size:.75rem}.truth-item span{font-size:.85rem}.evidence-row p{font-size:1rem}.label{font-size:.75rem;margin-bottom:8px}
+.build-layout.three{grid-template-columns:repeat(3,1fr)}.build-col li{font-size:.95rem}
+.ways{display:grid;gap:14px}.way{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 26px;border:1px solid var(--line);background:var(--panel);color:#fff;font-weight:600;font-size:1.1rem;transition:border-color .25s ease}.way:hover{border-color:var(--gold)}.way small{display:block;font-weight:400;font-size:.9rem;color:var(--text-dim)}.way .ic{color:var(--gold)}
+.footer-links a{display:inline-block;padding:6px 0}.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;z-index:99;padding:12px 18px;background:var(--gold);color:#07090b}
+a:focus-visible,button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}section[id]{scroll-margin-top:90px}
+@media(max-width:1120px){.truth-rail{position:static}.hero{padding-bottom:0!important}.hero-grid{padding-bottom:56px!important}.work-grid,.ask{grid-template-columns:1fr}.ask{gap:34px}.pipeline.six{grid-template-columns:repeat(3,1fr)}.work{max-width:640px}}
+@media(max-width:700px){.hero-kicker::after{display:none!important}.pipeline.six,.build-layout.three{grid-template-columns:1fr}.pipeline.six .pipe-step{min-height:0;border-right:0;border-bottom:1px solid rgba(255,255,255,.07)}.pipeline.six .pipe-step::after{display:none}.prices{padding:6px 20px}.node-card{padding:26px 22px}}
+
+/* -- 2026-12-20: calmer type, real map -- */
+:root{--font-heading:"Bricolage Grotesque",system-ui,sans-serif;--font-body:"Figtree",system-ui,sans-serif;--font-mono:"Figtree",system-ui,sans-serif}
+.hero h1,.section-title,.node-card h2,.work h3,.submit-copy h2,.evidence-row h3,.pipe-step h3,.build-col h3{text-transform:none;letter-spacing:-.02em;font-weight:700;line-height:1.06;text-wrap:balance}
+.hero h1{font-size:clamp(2.9rem,5.9vw,5.3rem);line-height:1.02}.section-title{font-size:clamp(2.2rem,4.2vw,3.7rem)}.submit-copy h2{font-size:clamp(2.3rem,4.4vw,3.9rem)}
+.node-card h2{font-size:clamp(1.8rem,2.6vw,2.2rem);line-height:1.12}.work h3{font-size:1.5rem;line-height:1.18}.evidence-row h3{font-size:1.3rem}.pipe-step h3{font-size:1.25rem}.build-col h3{font-size:1.4rem}.evidence-num{font-weight:700;font-size:1.5rem}.prices b{font-size:1.2rem}
+.label,.status,.btn,.hero-kicker,.truth-item strong,.pipe-num,.footer-col h3,.mono,.nav-status{text-transform:none!important;letter-spacing:0!important;font-weight:600}
+.label,.hero-kicker,.footer-col h3{font-size:1rem!important}.btn{font-size:1rem!important}.status,.pipe-num,.nav-status,.mono{font-size:.88rem!important}.truth-item strong{font-size:1rem}.truth-item span{font-size:.92rem}.label{margin-bottom:14px}
+.submit-section::after{content:none}
+@media(min-width:1121px){.hero::after{content:none}}
+
+.place{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:center}.place .section-copy{margin-top:22px;max-width:none}
+.maps{position:relative;margin:0;border:1px solid var(--line);overflow:hidden}.zmap{display:block;width:100%;height:auto}.inset{position:absolute;left:0;bottom:0;width:21%;padding:12px 14px;background:#07090b;border:1px solid var(--line);border-width:1px 1px 0 0}.amap{display:block;width:100%;height:auto}
+.zmap text{font-family:var(--font-body);font-weight:600}.zmap .nb{font-size:21px;fill:#8592a0}.zmap .zw{font-family:var(--font-heading);font-weight:700;font-size:42px;fill:#f1d491}.zmap .hre{font-size:29px;fill:#fff}
+@media(max-width:1120px){.place{grid-template-columns:1fr;gap:34px}}@media(max-width:700px){.zmap .nb{font-size:27px}.zmap .zw{font-size:52px}.zmap .hre{font-size:40px}.inset{width:23%;padding:8px}}
+
+/* -- header people can read -- */
+.nav{background:#10171d;border-bottom:1px solid rgba(225,185,93,.45);backdrop-filter:none}.nav::after{content:none}
+.nav-inner{grid-template-columns:1fr auto auto;gap:30px}.brand{gap:14px}.brand-mark{width:60px;height:66px;flex:none}.brand-name{font-family:var(--font-heading);font-weight:700;font-size:1.65rem;line-height:1.05;letter-spacing:-.015em;color:#fff;white-space:nowrap}
+.nav-links{gap:28px}.nav-links a{font-size:1.08rem;font-weight:600;color:#fff;padding:10px 0;border-bottom:2px solid transparent}.nav-links a:hover,.nav-links a:focus-visible{color:#e1b95d;border-bottom-color:#e1b95d;transform:none}
+.nav-cta{white-space:nowrap}.phone-only{display:none}.nav-toggle{width:50px;height:50px;border-color:rgba(255,255,255,.45)}.nav-toggle .ic{width:26px;height:26px}
+@media(max-width:1240px) and (min-width:1121px){.nav-links{gap:20px}.nav-links a{font-size:1rem}.brand-name{font-size:1.4rem}}
+@media(max-width:1120px){.nav-inner{grid-template-columns:1fr auto auto;gap:14px}.nav-links.open{background:#10171d;border-color:rgba(225,185,93,.45);gap:0;justify-content:stretch;padding:10px 24px}.nav-links.open a{font-size:1.15rem;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12)}.nav-links.open a:last-child{border-bottom:0}}
+@media(max-width:700px){.nav-cta{display:none}.phone-only{display:block}.nav-inner{grid-template-columns:1fr auto}.brand{gap:10px}.brand-mark{width:46px;height:52px}.brand-name{font-size:1.3rem}}
+
+@media(min-width:701px) and (max-width:1120px){.hero::after{inset:84px 0 0 0;width:auto;background:linear-gradient(90deg,rgba(7,9,11,.8),rgba(7,9,11,.5) 60%,rgba(7,9,11,.2))}}
+/* -- faint Africa behind the first card; real borders, Zimbabwe lit -- */
+.hero-card-wrap{position:relative;min-width:0;width:min(100%,500px);justify-self:end;align-self:center;margin-top:54px}
+.hero-card-wrap::before{content:"";position:absolute;inset:0;z-index:0;background:rgba(8,12,15,.88);box-shadow:0 32px 90px rgba(0,0,0,.42);animation:panelIn .9s .3s both}@keyframes panelIn{from{opacity:0}}
+.hero-card-wrap>.node-card{position:relative;z-index:2;width:100%;margin:0;background:none;box-shadow:none;backdrop-filter:none}
+.hero-africa{position:absolute;z-index:1;left:47%;top:20px;width:min(840px,56vw);height:auto;transform:translateX(-50%);opacity:.5;pointer-events:none}.hero-content{position:relative;z-index:2}.hero-copy,.hero-link{text-shadow:0 0 14px #07090b,0 0 5px #07090b}@media(min-width:1121px){.hero-grid{padding-top:44px}.hero-card-wrap{margin-top:24px}}
+.hero-card-wrap .fine{color:#b9c3cd}
+@media(max-width:1120px){.hero-card-wrap{justify-self:start;margin-top:0}.hero-africa{grid-row:2;left:250px;top:50%;width:min(820px,150vw);transform:translate(-50%,calc(-50% + 104px));opacity:.36}}
+@media(max-width:700px){.hero-card-wrap{width:100%}.hero-africa{left:50%}}
+
+.pipe-step p{font-size:1rem;line-height:1.5}.build-col li{font-size:1.05rem}
+/* -- contact and footer: bright, coloured, moving -- */
+.submit-section{background:#07090b;padding-top:110px;padding-bottom:120px}
+.contact-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 62%;filter:brightness(1.25) saturate(1.1);animation:drift 26s ease-in-out infinite alternate}@keyframes drift{from{transform:scale(1)}to{transform:scale(1.1) translateY(-2%)}}
+.submit-section::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#07090b 0%,rgba(7,9,11,0) 24%,rgba(7,9,11,.1) 74%,#0c1217 100%),linear-gradient(90deg,rgba(7,9,11,.9),rgba(7,9,11,.66) 42%,rgba(7,9,11,.12) 72%,rgba(7,9,11,.05))}
+.submit-layout{z-index:2;grid-template-columns:.9fr 1.1fr;gap:72px;align-items:center}.submit-copy h2{font-size:clamp(2.6rem,4.9vw,4.4rem);line-height:1.02}.submit-copy h2 span{color:#e1b95d}
+.roll{height:2.9rem;margin-top:22px;overflow:hidden}.roll span{display:block;height:2.9rem;line-height:2.9rem;font-family:var(--font-heading);font-weight:700;font-size:1.9rem;letter-spacing:-.015em;color:#00d4ff}.roll>div{animation:roll 13s cubic-bezier(.7,0,.2,1) infinite}.submit-copy:hover .roll>div{animation-play-state:paused}
+@keyframes roll{0%,15%{transform:translateY(0)}20%,35%{transform:translateY(-2.9rem)}40%,55%{transform:translateY(-5.8rem)}60%,75%{transform:translateY(-8.7rem)}80%,95%{transform:translateY(-11.6rem)}100%{transform:translateY(-14.5rem)}}
+.submit-copy p{margin-top:16px;font-size:1.22rem;line-height:1.6;color:#eef1f4}.submit-truth{display:flex;gap:14px;align-items:flex-start;padding:18px 20px;border-color:rgba(255,141,112,.5);background:rgba(16,23,29,.86);font-size:1rem;line-height:1.55;color:#f1e7de}.submit-truth .ic{flex:none;width:24px;height:24px;margin-top:1px;color:#ff8d70}
+.ways.reveal{opacity:1;transform:none;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.way{--c:#1877f2;position:relative;overflow:hidden;isolation:isolate;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr;gap:34px 12px;align-items:end;min-height:212px;padding:24px;background:rgba(19,28,36,.94);border:1px solid rgba(255,255,255,.2);color:#fff;opacity:0;transform:translateY(46px) scale(.96);transition:opacity .7s cubic-bezier(.16,1,.3,1) var(--d,0s),transform .7s cubic-bezier(.16,1,.3,1) var(--d,0s),border-color .25s}
+.ways.visible .way{opacity:1;transform:none}.way:nth-child(2){--d:.1s}.way:nth-child(3){--d:.2s}.way:nth-child(4){--d:.3s}
+.way::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--c);transform:translateY(101%);transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.way.ig{--c:linear-gradient(45deg,#e2571f,#d62976 48%,#7a2fc0)}.way.yt{--c:#d90c0c}.way.tg{--c:#1a7fb5}
+.way .tile{grid-column:1/-1;display:grid;place-items:center;width:64px;height:64px;border-radius:16px;background:var(--c);transition:transform .45s cubic-bezier(.16,1,.3,1),box-shadow .3s}.way .tile svg{width:34px;height:34px}
+.way .who{font-family:var(--font-heading);font-weight:700;font-size:1.55rem;line-height:1.15;letter-spacing:-.015em;color:#fff;min-width:0}.way .who small{display:block;margin-top:5px;font-family:var(--font-body);font-weight:500;font-size:1.05rem;letter-spacing:0;color:#cfd8e0;overflow-wrap:anywhere;transition:color .25s}
+.way .go{width:28px;height:28px;margin-bottom:4px;color:#e1b95d;transition:transform .35s cubic-bezier(.16,1,.3,1),color .25s}
+.way:hover,.way:focus-visible{border-color:#fff}.way:hover::before,.way:focus-visible::before{transform:none}.way:hover .tile,.way:focus-visible .tile{transform:scale(1.1) rotate(-5deg);box-shadow:0 0 0 2px rgba(255,255,255,.75)}.way:hover .go,.way:focus-visible .go{transform:translateX(7px);color:#fff}.way:hover small,.way:focus-visible small{color:#fff}
+.ways.visible .way:hover{transform:translateY(-6px);transition-delay:0s}.way:active{filter:brightness(1.15)}
+footer{background:#0c1217;border-top:1px solid rgba(225,185,93,.45)}.footer-main{padding:66px 0 54px}.footer-say{margin-top:24px;font-family:var(--font-heading);font-weight:700;font-size:1.7rem;letter-spacing:-.015em;color:#e1b95d}.footer-mission{margin-top:4px;font-size:1.1rem;color:#e2e8f0}
+.footer-col h3{font-size:1.15rem!important;color:#e1b95d}.footer-links a{font-size:1.08rem;color:#f1f4f6;background:linear-gradient(#e1b95d,#e1b95d) left 85%/0 2px no-repeat;transition:background-size .3s,color .2s}.footer-links a:hover,.footer-links a:focus-visible{color:#e1b95d;background-size:100% 2px}
+.disclaimer{color:#b9c3cd!important;font-size:.98rem!important}.disclaimer *{color:inherit!important;font-size:inherit!important}
+@media(max-width:1120px){.submit-layout{grid-template-columns:1fr;gap:44px}}
+@media(max-width:700px){.submit-section{padding-top:72px;padding-bottom:72px}.submit-section::before{background:linear-gradient(180deg,#07090b 0%,rgba(7,9,11,.72) 20%,rgba(7,9,11,.6) 75%,#0c1217 100%)}.ways.reveal{gap:12px}.way{min-height:0;gap:20px 8px;padding:18px 16px}.way .tile{width:54px;height:54px}.way .tile svg{width:28px;height:28px}.way .who{font-size:1.25rem}.way .who small{font-size:.92rem}.way .go{display:none}.way .who{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.way{opacity:1!important;transform:none!important}}
+
+/* -- the Chamber: six seats, one table -- */
+.chamber{overflow:hidden;background:radial-gradient(circle at 26% 62%,rgba(0,120,150,.22),transparent 46%),radial-gradient(circle at 82% 30%,rgba(225,185,93,.1),transparent 42%),#0a0f13}.chamber .section-copy{font-size:1.12rem;color:#e2e8f0}
+.council{display:grid;grid-template-columns:minmax(0,540px) minmax(0,1fr);gap:72px;align-items:center;margin-top:20px}
+.table{position:relative;width:100%;aspect-ratio:1}.ring{position:absolute;inset:0;width:100%;height:100%}.run{transition:stroke-dasharray .8s cubic-bezier(.5,0,.2,1);filter:drop-shadow(0 0 2px rgba(0,212,255,.8))}
+.middle{position:absolute;left:28%;top:28%;width:44%;height:44%;display:grid;place-items:center;font-family:var(--font-heading);font-weight:700;font-size:clamp(1.4rem,3vw,2.3rem);letter-spacing:-.02em;color:#e1b95d}.middle span{animation:pop .5s cubic-bezier(.16,1,.3,1)}@keyframes pop{from{opacity:0;transform:translateY(14px)}}
+.seat{position:absolute;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:7px;padding:0;border:0;background:none;color:#fff;cursor:pointer;font:700 1.05rem/1.1 var(--font-heading)}
+.seat .dot{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:#17232c;border:2px solid rgba(255,255,255,.4);transition:transform .45s cubic-bezier(.16,1,.3,1),background .35s,border-color .35s,box-shadow .35s,color .35s}.seat .ic{width:34px;height:34px}.seat b{padding:3px 9px;background:#0a0f13;white-space:nowrap}
+.seat:hover .dot{border-color:#fff;transform:scale(1.07)}.seat[aria-selected=true] .dot{background:#00d4ff;border-color:#00d4ff;color:#06222b;transform:scale(1.16);box-shadow:0 0 0 8px rgba(0,212,255,.18),0 0 44px rgba(0,212,255,.45)}.seat[aria-selected=true] b{color:#00d4ff;transform:translateY(7px)}.seat b{transition:transform .4s}
+.seat.human .dot{border-color:#e1b95d;color:#e1b95d}.seat.human[aria-selected=true] .dot{background:#e1b95d;border-color:#e1b95d;color:#1c1405;box-shadow:0 0 0 8px rgba(225,185,93,.2),0 0 44px rgba(225,185,93,.45)}.seat.human[aria-selected=true] b{color:#e1b95d}
+.jobs{display:grid;gap:18px}.job{padding:34px 36px;background:#121b22;border:1px solid rgba(255,255,255,.2)}.council.live .job{grid-area:1/1;visibility:hidden;opacity:0;transform:translateX(34px);transition:opacity .3s,transform .55s cubic-bezier(.16,1,.3,1),visibility 0s .3s}.council.live .job.on{visibility:visible;opacity:1;transform:none;transition:opacity .45s .1s,transform .55s cubic-bezier(.16,1,.3,1) .1s}
+.job-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;font-weight:600}.job .step{color:#cfd8e0}.state{padding:6px 13px;border-radius:99px;font-size:.98rem;font-weight:700;color:#10161b;background:#cfd8e0}.state.on{background:#2fe08b}.state.test{background:#00d4ff}.state.pause{background:#f3a27c}.state.wait{background:#f1d491}
+.job h3{margin-top:22px;font-family:var(--font-heading);font-weight:700;font-size:clamp(2rem,3.2vw,2.8rem);line-height:1.05;letter-spacing:-.02em;color:#fff}.job .does{margin-top:8px;font-size:1.28rem;line-height:1.45;color:#f1f4f6}.job dl{margin-top:24px;display:grid;gap:4px}.job dt{padding-top:16px;border-top:1px solid rgba(255,255,255,.16);font-weight:700;color:#e1b95d}.job dd{margin:0 0 14px;font-size:1.1rem;line-height:1.55;color:#e2e8f0}
+.council-foot{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:44px}.council-foot span{color:#c0cad4}.council-foot button{cursor:pointer;color:#fff;background:none;min-width:104px;justify-content:center}.council-foot button[hidden]{display:none}
+@media(max-width:1120px){.council{grid-template-columns:1fr;gap:40px}.table{max-width:540px;margin:0 auto}}
+@media(max-width:700px){.seat{font-size:.92rem;gap:4px}.seat .dot{width:60px;height:60px}.seat .ic{width:25px;height:25px}.job{padding:24px 20px}.job .does{font-size:1.14rem}.job dd{font-size:1.05rem}.council-foot .btn.primary{width:100%}}
+/* Why trust us: one real number, opened up */
+.trust{background:radial-gradient(circle at 88% 8%,rgba(225,185,93,.12),transparent 36%),radial-gradient(circle at 4% 72%,rgba(0,212,255,.09),transparent 36%),#0a0f13}
+.trust .section-copy strong{color:#fff}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.num{display:grid;gap:6px;padding:24px 26px 22px;border:0;border-top:5px solid var(--c);background:#16222b;color:#fff;text-align:left;font:inherit;cursor:pointer;transition:background .25s,color .25s}
+.num:nth-child(1){--c:#00ff88}.num:nth-child(2){--c:#e1b95d}.num:nth-child(3){--c:#fff0d2}.num:nth-child(4){--c:#00d4ff}
+.num b{font:700 clamp(1.9rem,3.3vw,3rem)/1 var(--font-heading);letter-spacing:-.02em;color:var(--c)}.num span{font-size:1.05rem;font-weight:600}
+.num:hover{background:#1e2e39}.num:focus-visible{outline:3px solid #00d4ff;outline-offset:3px}
+.live .num[aria-selected=true]{background:#f6ecd6;color:#171106}.live .num[aria-selected=true] b{color:#171106}
+.proofs{display:grid;background:#f6ecd6;color:#171106}
+.proof{padding:36px 40px 42px;border-bottom:1px solid rgba(23,17,6,.16)}.proof h3{font:700 clamp(1.45rem,2.3vw,2rem)/1.15 var(--font-heading);letter-spacing:-.015em}
+.live .proof{grid-area:1/1;border:0;visibility:hidden;opacity:0;transform:translateY(10px);transition:opacity .15s,transform .15s,visibility 0s .15s}
+.live .proof.on{visibility:visible;opacity:1;transform:none;transition:opacity .4s .1s,transform .4s .1s}
+.trail{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:30px}
+.trail::before{content:"";position:absolute;left:24px;right:calc((100% - 72px)/3 - 24px);top:25px;height:3px;background:#b98f35;transform-origin:left}
+.live .proof .trail::before{transform:scaleX(0)}.live .proof.on .trail::before{transform:none;transition:transform .9s .15s cubic-bezier(.16,1,.3,1)}
+.trail .mark{position:relative;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#171106;color:#f1d491}.trail .weak .mark{background:#a63a1e;color:#fff}.trail .mark .ic{width:22px;height:22px}
+.trail h4{margin-top:18px;font:700 1.2rem/1.2 var(--font-heading)}.trail p{margin-top:8px;font-size:1.06rem;line-height:1.55;color:#3b3119}
+.trail a{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:4px 0;font-weight:700;color:#171106;text-decoration:underline;text-underline-offset:4px}.trail a .ic,.tally a .ic{width:16px;height:16px}
+.rules{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:20px;margin-top:20px}
+.rule h3,.proof h3,.vow-list h3{text-wrap:balance}
+.rule{padding:32px 32px 34px;color:#fff}.rule>.ic{width:38px;height:38px}.rule h3{margin-top:22px;font:700 1.6rem/1.12 var(--font-heading);letter-spacing:-.015em}.rule p{margin-top:10px;font-size:1.05rem;line-height:1.55}
+.rule.ai{background:#0c5060}.rule.ai>.ic{color:#7be9ff}.rule.person{background:#e1b95d;color:#171106}.rule.tips{background:#14543b}.rule.tips>.ic{color:#7dffc0}
+.vows{display:grid;grid-template-columns:1fr auto;gap:56px;align-items:center;margin-top:64px;padding-top:56px;border-top:1px solid rgba(225,185,93,.35)}
+.vow-list h3{font:700 clamp(1.6rem,2.6vw,2.2rem)/1.1 var(--font-heading);letter-spacing:-.015em;color:#fff}
+.vow-list ul{list-style:none;display:grid;gap:16px;margin-top:24px}.vow-list li{display:flex;gap:16px;align-items:flex-start;font-size:1.15rem;line-height:1.5;color:#e2e8f0}.vow-list .ic{flex:none;width:24px;height:24px;margin-top:3px;color:#e1b95d}
+.tally{width:300px}.tally b{display:block;font:800 8rem/.8 var(--font-heading);letter-spacing:-.04em;color:#e1b95d}.tally p{margin-top:20px;font-size:1.05rem;line-height:1.5;color:#e2e8f0}.tally a{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:4px 0;font-weight:700;color:#f1d491}
+@media(max-width:1120px){.rules{grid-template-columns:1fr 1fr}.rule.ai{grid-column:1/-1}.vows{gap:36px}.tally{width:240px}}
+@media(max-width:700px){.nums{grid-template-columns:1fr 1fr;gap:8px}.num{padding:18px 16px 16px}.proof{padding:28px 22px 32px}.trail{grid-template-columns:1fr;gap:28px}.trail>div{position:relative;padding-left:68px}.trail .mark{position:absolute;left:0;top:0;width:48px;height:48px}.trail h4{margin-top:0}.trail::before{left:23px;right:auto;top:20px;bottom:60px;width:3px;height:auto;transform-origin:top}.live .proof .trail::before{transform:scaleY(0)}.rules,.vows{grid-template-columns:1fr}.rules{gap:12px}.rule{padding:26px 24px 28px}.vows{margin-top:44px;padding-top:40px}.tally{width:auto;display:grid;grid-template-columns:auto 1fr;gap:4px 20px;align-items:center}.tally b{font-size:5.5rem;grid-row:1/3}.tally p{margin:0}.tally a{margin:0}}
+/* Same look in every section */
+@media(min-width:1121px){.hero-grid{grid-template-columns:minmax(0,1fr) 500px;gap:60px}}
+.pic-note{position:absolute;z-index:2;right:0;bottom:118px;font-size:.92rem;color:#d7dde3;text-shadow:0 0 8px #07090b,0 0 3px #07090b}
+@media(max-width:1120px){.pic-note{position:static;grid-row:3;margin-top:-8px}}
+.alert{display:grid;grid-template-columns:1.35fr 1fr;gap:48px;align-items:center;margin-bottom:20px;padding:44px 46px;background:#a2371c;color:#fff}
+.alert .label{color:#ffe2ad}.alert h3{font:700 clamp(2rem,4vw,3.3rem)/1.05 var(--font-heading);letter-spacing:-.02em;text-wrap:balance}.alert p{margin-top:16px;max-width:560px;font-size:1.12rem;line-height:1.6}
+.alert ul{list-style:none;padding-left:40px;border-left:2px solid rgba(255,255,255,.4)}.alert li{padding:8px 0;font:700 clamp(1.5rem,2.6vw,2.2rem)/1.15 var(--font-heading);letter-spacing:-.015em;color:#ffe2ad}
+.alert-links{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:26px}.alert-links .btn{background:#fff;border-color:#fff;color:#5b1c0b}.alert-links .btn:hover{background:#ffe2ad;border-color:#ffe2ad}.alert-links a:not(.btn){padding:6px 0;font-weight:600;text-decoration:underline;text-underline-offset:5px}
+.work{border:0;background:#131d25}.work-grid{gap:20px}.work p{font-size:1.05rem;color:#cbd4dc}.work:hover .cover svg{transform:scale(1.04)}
+.cover{display:grid;align-content:space-between;gap:20px;aspect-ratio:4/3;padding:28px;overflow:hidden}.cover b{font:700 clamp(1.7rem,2.5vw,2.3rem)/1.05 var(--font-heading);letter-spacing:-.02em;text-wrap:balance}.cover svg{display:block;width:100%;height:auto;max-height:200px;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.c-us2{background:#f6ecd6;color:#171106}.c-ai{background:#0c5060;color:#fff}.c-ub{background:#14543b;color:#fff}
+.evidence{background:radial-gradient(circle at 90% 10%,rgba(225,185,93,.12),transparent 38%),#0a0f13}
+.prices{border:0;background:#f6ecd6;padding:14px 34px}.prices li{color:#171106;font-size:1.25rem;border-bottom:2px dashed rgba(23,17,6,.2)}.prices b{border-color:#8a6212;color:#7a560d}
+#where{background:radial-gradient(circle at 12% 20%,rgba(0,212,255,.08),transparent 40%),#0a0f13}
+.way.fb{grid-column:1/-1}.footer-main{grid-template-columns:1.5fr 1fr 1fr 1fr}
+@media(max-width:1120px){.alert{grid-template-columns:1fr;gap:28px;padding:34px 32px}.alert ul{padding-left:24px}.work{max-width:none}.work-grid{grid-template-columns:1fr 1fr}.work:last-child{grid-column:1/-1}.work:last-child .cover{aspect-ratio:auto}.footer-main{grid-template-columns:1fr 1fr 1fr}.footer-main>:first-child{grid-column:1/-1}}
+@media(max-width:700px){.alert{padding:28px 22px 30px}.alert-links .btn{width:100%}.work-grid{grid-template-columns:1fr}.work:last-child .cover{aspect-ratio:4/3}.prices{padding:8px 22px}.prices li{font-size:1.12rem}.footer-main{grid-template-columns:1fr 1fr;gap:34px 24px}}
+@media(max-width:1120px){.alert{gap:0}.alert>div{display:contents}.alert ul{order:1;margin-top:24px}.alert-links{order:2}.hero-content{padding-left:0!important}}
 </style>
 </head>
 <body>
-
-<!-- ══ NAV ═══════════════════════════════════════════ -->
-<nav>
-  <a class="nav-logo" href="#">
-    <span class="nav-logo-text">UBUNTU.INTELLIGENCE</span>
-    <span class="nav-live"><span class="live-dot"></span>Live</span>
-  </a>
-  <ul class="nav-links">
-    <li><a href="#intelligence">Intelligence</a></li>
-    <li><a href="#aicis">AICIS</a></li>
-    <li><a href="#zim">Zim Awakening</a></li>
-    <li><a href="#story">About</a></li>
-  </ul>
-  <a href="https://t.me/UbuntuIntelligence" target="_blank" class="nav-cta">Join Telegram →</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><line x1="4" x2="20" y1="12" y2="12" /> <line x1="4" x2="20" y1="6" y2="6" /> <line x1="4" x2="20" y1="18" y2="18" /></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /> <circle cx="12" cy="12" r="3" /></symbol>
+<symbol id="i-user-check" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <polyline points="16 11 18 13 22 9" /></symbol>
+<symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol>
+<symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></symbol>
+<symbol id="i-messages-square" viewBox="0 0 24 24"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z" /> <path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1" /></symbol>
+<symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /></symbol>
+<symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3" /> <path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15" /> <circle cx="18" cy="5" r="3" /></symbol>
+<symbol id="i-file-text" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></symbol>
+<symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3" /> <path d="M3 5V19A9 3 0 0 0 21 19V5" /> <path d="M3 12A9 3 0 0 0 21 12" /></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" /></symbol>
+<symbol id="i-pencil-line" viewBox="0 0 24 24"><path d="M12 20h9" /> <path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z" /> <path d="m15 5 3 3" /></symbol>
+<symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></symbol>
+<symbol id="i-book-open-check" viewBox="0 0 24 24"><path d="M12 21V7" /> <path d="m16 12 2 2 4-4" /> <path d="M22 6V4a1 1 0 0 0-1-1h-5a4 4 0 0 0-4 4 4 4 0 0 0-4-4H3a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h6a3 3 0 0 1 3 3 3 3 0 0 1 3-3h6a1 1 0 0 0 1-1v-1.3" /></symbol>
+</svg>
+<a class="skip" href="#work">Skip to our work</a>
+<nav class="nav" aria-label="Primary navigation">
+  <div class="shell nav-inner">
+    <a class="brand" href="#home" aria-label="Ubuntu Intelligence home"><img class="brand-mark" src="assets/site/logo-open.svg" width="60" height="66" alt=""><span class="brand-name">Ubuntu Intelligence</span></a>
+    <div class="nav-links" id="navLinks">
+      <a href="#work">Our work</a><a href="#where">Where we work</a><a href="#about">Why trust us</a><a href="#chamber">How it works</a><a href="#contact">Contact</a><a class="phone-only" href="#prices">Share a price</a>
+    </div>
+    <a class="btn primary nav-cta" href="#prices">Share a price</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
+  </div>
 </nav>
 
-<!-- ══ HERO ══════════════════════════════════════════ -->
-<section class="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-glow"></div>
-  <div class="container" style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;width:100%">
-    <div class="hero-left">
-      <div class="hero-tag">Pan-African AI Intelligence System</div>
-      <h1 class="bebas">
-        AFRICA'S<br>
-        <span class="gold">INTELLIGENCE</span><br>
-        <span class="amber">LAYER.</span>
-      </h1>
-      <p class="hero-sub serif">"Built by Africans. Everywhere."</p>
-      <div class="hero-actions">
-        <a href="https://t.me/UbuntuIntelligence" target="_blank" class="btn-primary">Join Telegram →</a>
-        <a href="#intelligence" class="btn-outline">View Intelligence</a>
+<main>
+  <section class="hero" id="home">
+    <img class="hero-image" src="assets/images/ubuntu-intelligence-community-hero.jpg" alt="">
+    <div class="shell hero-grid">
+      <div class="hero-content">
+        <div class="hero-kicker">Real problems. Checked facts. Zimbabwe.</div>
+        <h1>The intelligence <span>Africa deserves.</span></h1>
+        <p class="hero-copy">We take one real problem at a time, check the facts, and say plainly what we found, what we do not know, and what you can do this week.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#work">See our work <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          <a class="btn" href="#prices">Share a price <svg class="ic" aria-hidden="true"><use href="#i-message-circle"/></svg></a>
+        </div>
+        <a class="hero-link" href="#about">Why should you trust us? <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
       </div>
-      <div class="hero-stats">
-        <div class="hstat">
-          <div class="hstat-num bebas">24/7</div>
-          <div class="hstat-label mono">Autonomous</div>
+      <svg class="hero-africa" viewBox="-6 -6 376 392" aria-hidden="true"><g fill="#e1b95d" fill-opacity=".13" stroke="#e1b95d" stroke-opacity=".75" stroke-width="1.3" stroke-linejoin="round"><path id="af-land" d="M83.1 13.5L84.7 13.6L85.9 13.1L87.7 12.1L89.0 11.0L92.4 9.6L94.4 9.7L95.4 8.5L97.3 7.5L98.7 7.0L101.2 6.1L104.9 5.9L106.8 5.7L109.4 5.0L112.9 4.7L114.3 4.2L119.4 4.2L120.6 4.6L121.7 5.3L124.4 4.7L126.2 4.3L127.5 3.4L130.7 4.1L132.3 3.8L134.2 3.6L135.8 4.4L139.2 4.0L141.7 2.8L145.0 1.9L145.8 2.9L147.1 2.3L147.6 3.5L148.4 4.3L150.6 4.0L151.6 3.3L152.5 4.3L150.8 6.3L149.4 7.2L149.3 8.7L150.2 9.9L151.9 10.7L152.1 12.3L151.6 13.9L150.2 15.7L147.7 17.4L146.8 18.5L147.5 20.0L149.0 21.0L150.4 21.8L151.6 21.2L152.6 22.5L153.6 23.4L155.3 23.8L158.5 25.2L161.0 25.5L163.0 25.0L165.0 25.4L166.6 25.5L168.3 25.9L169.6 26.8L173.6 27.6L174.5 28.8L174.8 30.5L175.7 32.1L177.0 33.0L178.5 33.5L180.2 33.7L181.9 33.7L184.9 34.4L187.4 35.2L189.2 36.0L191.7 37.9L193.1 38.5L195.0 38.5L196.5 37.9L198.7 35.9L199.4 34.4L198.8 32.7L198.3 30.6L198.8 29.1L200.6 27.4L201.9 26.6L204.2 25.6L206.1 25.5L207.1 24.8L210.0 24.9L211.8 25.5L213.8 26.1L214.9 27.3L215.7 28.5L218.4 28.8L219.6 29.4L221.9 29.7L224.0 29.7L225.2 31.1L226.6 32.2L229.3 31.6L232.2 32.2L233.8 32.4L236.3 32.9L237.8 33.7L239.4 33.8L242.9 34.6L244.4 35.1L245.8 35.7L247.7 35.2L250.3 33.7L251.8 33.5L252.7 32.5L255.4 31.9L253.6 32.7L255.8 32.4L256.8 31.8L258.6 32.5L260.2 32.1L261.7 33.1L260.5 32.3L259.9 33.3L261.1 33.7L262.3 33.3L263.8 34.3L265.5 34.2L266.9 34.0L269.7 34.2L272.4 33.3L273.1 34.9L274.0 36.9L274.9 39.0L275.6 41.0L276.0 42.3L275.3 43.8L274.6 46.5L273.8 48.6L273.5 50.4L272.6 51.7L270.2 50.2L269.3 49.1L268.4 48.4L267.5 47.5L266.9 45.4L265.6 43.7L264.8 42.5L264.4 41.1L262.9 42.0L264.0 43.2L264.3 45.3L265.1 46.3L265.7 47.5L267.3 49.4L268.2 50.2L269.1 51.0L269.7 53.4L270.7 54.7L271.2 57.5L273.1 60.7L274.4 62.4L275.0 63.7L275.9 65.3L277.7 68.8L278.7 69.8L279.9 70.9L279.3 72.1L279.4 74.1L280.3 76.7L281.0 77.6L283.0 78.4L284.0 79.6L286.2 81.1L286.4 82.8L287.5 85.1L288.4 86.3L287.9 87.4L288.2 89.1L288.0 91.4L288.4 93.1L288.9 96.8L289.5 98.2L290.8 98.8L291.8 99.5L292.9 100.7L294.0 101.3L295.2 102.1L297.0 105.4L297.6 107.2L298.2 109.1L298.6 111.8L299.0 113.2L300.1 115.3L301.2 116.9L301.9 115.6L302.9 116.3L303.7 118.0L305.5 118.4L306.8 119.4L308.8 120.0L310.3 122.0L311.3 123.3L314.3 125.4L315.1 127.3L316.9 128.3L318.1 129.4L318.9 130.2L319.8 131.2L320.4 132.7L319.6 133.8L318.5 134.5L317.2 135.0L316.4 135.9L318.5 135.8L320.5 137.0L321.5 138.7L322.7 140.0L324.3 141.2L325.5 141.8L328.4 141.8L330.4 140.7L332.3 139.9L334.0 139.9L336.2 140.2L338.9 139.2L340.2 138.3L341.5 137.9L344.3 138.1L346.5 137.3L348.9 137.5L351.5 137.1L352.8 136.5L355.2 136.1L357.1 135.1L357.9 133.9L360.8 134.5L360.6 136.2L360.5 138.4L360.6 140.6L360.0 141.7L361.4 141.4L360.0 142.0L359.2 144.4L358.9 147.0L358.2 148.0L356.9 150.0L356.3 151.2L355.2 153.4L353.9 154.6L353.4 156.2L352.4 158.1L351.2 159.7L350.7 160.8L349.9 162.7L347.6 167.5L345.5 170.3L344.1 172.7L341.7 175.4L338.4 179.0L334.1 183.2L332.9 184.0L328.2 186.6L325.2 188.8L323.6 190.3L322.0 191.6L320.7 192.8L316.7 197.0L315.5 198.4L314.2 199.9L312.9 201.1L312.2 202.3L311.7 203.5L310.6 204.9L309.9 205.8L308.4 206.3L307.3 207.2L306.9 208.5L306.0 209.2L304.1 209.7L303.7 211.7L303.2 212.9L302.3 213.9L301.7 215.7L301.0 217.2L300.0 219.3L298.9 220.0L298.1 221.9L297.7 223.2L297.3 224.7L296.5 226.6L296.7 228.3L297.4 229.6L298.6 230.8L299.9 231.8L299.7 233.5L298.9 235.1L299.7 236.7L299.2 238.9L299.4 241.4L300.8 243.8L301.1 245.8L301.5 247.2L302.3 248.5L303.8 249.3L304.9 250.2L305.8 251.5L305.3 252.9L304.8 254.6L304.9 256.7L305.3 258.1L305.3 260.1L305.7 261.7L305.0 263.1L305.6 264.2L305.5 266.0L305.7 268.0L305.8 269.7L305.9 271.2L306.9 271.8L306.7 273.2L306.0 274.5L305.6 276.5L304.3 278.0L303.2 279.1L302.6 280.4L301.8 281.5L300.7 282.3L298.7 283.4L297.9 284.3L296.2 284.7L294.2 285.3L293.0 285.7L291.4 286.5L289.7 287.4L288.3 288.3L287.3 289.2L286.5 290.3L285.8 291.2L284.6 292.3L283.9 293.6L282.8 294.2L281.1 294.8L280.0 295.7L278.5 297.4L276.4 299.1L275.2 298.5L275.3 300.5L275.1 302.1L276.0 303.5L277.2 306.3L278.0 308.6L278.4 310.6L278.3 312.5L278.8 311.4L279.5 312.4L279.2 313.9L279.6 315.4L278.6 319.3L279.2 321.2L278.0 323.1L276.6 324.2L274.6 325.1L270.6 326.4L269.0 327.0L266.0 328.6L265.2 329.4L264.4 330.7L265.0 332.3L265.7 335.6L264.7 338.7L263.8 342.7L263.0 344.2L261.2 346.0L259.9 346.5L257.6 348.8L256.7 349.9L256.0 351.5L255.2 352.4L254.1 354.3L253.1 355.8L252.1 357.1L250.5 358.9L249.3 359.7L247.9 360.7L246.1 362.5L244.7 364.0L242.6 365.7L241.4 366.4L239.5 367.9L236.9 369.5L235.4 370.4L233.0 371.3L229.8 371.3L228.0 372.1L227.1 373.0L225.5 372.6L224.2 373.2L222.5 373.7L220.4 373.2L217.9 372.8L216.1 373.2L213.9 373.2L211.9 372.9L210.3 373.2L207.9 374.8L205.7 375.0L204.1 374.7L202.7 375.1L200.9 375.5L198.8 376.9L196.7 376.8L195.5 376.0L194.7 375.0L193.2 374.6L192.4 373.4L190.8 373.4L190.1 372.5L189.8 370.3L188.6 368.7L187.6 367.4L188.1 366.1L189.5 365.8L190.0 363.8L189.3 361.1L187.9 359.2L186.6 357.3L184.8 354.4L184.0 352.6L182.8 348.9L181.7 346.9L180.3 345.0L177.9 342.8L176.4 341.5L174.4 338.5L173.8 336.4L173.3 334.7L172.5 332.9L172.3 331.0L171.8 329.8L171.7 327.9L171.8 326.2L171.4 324.9L170.7 323.7L170.1 321.9L170.0 319.0L169.9 317.1L169.5 315.5L170.2 314.1L169.8 312.8L169.1 311.4L167.3 309.2L166.6 307.7L164.6 304.8L163.7 302.8L163.1 301.0L159.4 294.5L157.5 292.5L156.8 291.0L155.9 289.6L155.6 286.9L155.9 283.8L156.1 281.9L156.0 279.2L156.5 277.8L157.1 276.7L157.4 275.3L158.5 272.2L159.0 269.0L159.7 267.6L159.9 265.9L161.7 263.8L162.2 262.5L164.4 261.2L165.4 259.9L166.3 257.5L166.3 255.8L166.6 253.5L166.1 252.0L165.5 250.7L164.8 249.4L164.0 248.0L163.3 246.5L163.1 244.9L162.2 243.1L164.1 241.2L164.2 239.6L162.7 236.5L161.5 233.6L161.3 232.2L159.8 230.3L159.1 229.1L158.5 227.9L159.9 227.5L162.3 226.8L160.6 227.0L158.7 226.7L157.8 225.3L158.0 223.7L157.2 222.2L156.5 221.3L155.9 219.8L153.9 217.9L152.5 216.4L151.6 215.1L150.0 213.7L148.5 211.7L146.7 210.3L145.4 209.1L146.7 209.5L145.4 208.6L144.4 207.6L143.5 206.6L142.8 205.5L142.3 204.0L141.6 202.8L143.1 204.5L143.2 202.9L141.8 202.8L141.1 201.6L139.9 199.1L141.2 199.6L143.0 197.9L143.2 196.3L143.0 194.5L144.4 195.3L145.6 195.8L146.7 195.0L144.3 194.5L143.5 193.5L144.2 192.6L144.4 190.9L143.5 190.1L144.0 188.6L144.8 187.6L145.6 186.0L145.6 184.1L145.9 181.8L146.4 180.0L144.9 177.6L144.3 176.3L145.0 174.9L143.8 175.5L142.0 175.0L141.3 174.0L141.0 172.4L139.7 171.8L138.3 171.0L137.8 172.3L135.2 172.5L133.8 171.8L132.5 172.4L131.4 171.5L131.1 173.2L130.1 171.9L129.8 173.5L128.9 172.8L127.4 173.7L125.7 173.5L123.7 171.9L123.0 170.3L122.6 169.0L123.3 168.1L121.8 167.5L123.0 166.9L121.2 166.7L119.9 164.7L118.7 163.7L117.7 163.0L116.1 162.7L112.8 162.7L114.2 161.8L112.5 162.1L109.1 162.9L106.5 163.1L104.1 163.5L101.5 164.1L100.1 164.9L98.5 166.1L96.0 166.1L94.0 167.1L92.1 168.0L90.5 168.9L89.1 169.1L86.8 169.8L85.4 170.7L84.2 171.3L82.9 170.7L80.5 170.0L78.6 169.6L78.3 168.2L77.4 169.2L74.5 168.9L73.2 168.4L71.0 168.6L73.2 168.7L70.4 169.1L68.8 169.3L67.2 168.9L65.7 169.6L63.9 170.0L60.6 171.3L59.0 171.7L57.9 172.4L56.0 173.3L53.1 172.6L51.7 172.2L47.2 169.8L45.9 168.8L44.4 167.3L41.2 164.4L39.5 163.7L38.2 162.4L35.9 161.3L34.8 160.1L33.6 159.2L30.4 157.9L29.6 156.2L28.2 155.5L27.4 154.2L26.3 153.3L25.6 152.2L27.1 151.7L25.9 150.8L26.7 150.0L25.6 149.3L25.0 147.6L24.1 146.4L23.6 145.2L22.1 144.2L20.9 143.4L19.6 142.7L18.7 141.2L17.9 139.6L16.6 139.9L16.4 138.1L14.6 137.7L14.4 136.2L15.8 135.8L14.0 135.1L15.5 134.3L14.0 134.1L12.4 134.9L11.7 133.8L10.0 133.8L9.2 132.6L7.7 131.8L8.6 130.5L7.5 129.0L7.2 126.7L8.6 126.9L10.5 127.0L11.5 126.3L13.4 126.0L10.7 126.1L9.6 126.7L8.5 125.4L7.6 124.1L8.2 123.0L6.9 122.2L5.8 120.7L4.9 119.6L3.5 119.3L5.5 118.4L7.1 116.5L8.5 114.2L8.6 111.4L9.0 109.7L9.6 108.0L10.4 106.6L11.0 104.8L11.3 103.0L11.2 101.3L11.0 99.7L10.3 97.2L9.0 95.8L9.8 94.6L10.2 92.0L9.7 89.9L9.2 88.6L7.7 87.8L6.9 86.4L6.0 87.8L6.2 84.9L6.6 82.2L7.3 80.8L8.8 79.9L9.6 78.5L10.4 76.7L10.9 75.3L11.5 74.2L12.4 72.5L13.6 70.9L15.7 68.8L17.1 67.5L17.5 64.9L18.2 63.2L18.7 61.8L19.4 60.0L21.0 58.7L23.4 57.5L24.5 56.3L24.9 54.9L25.7 53.4L26.8 51.6L28.1 50.6L29.8 50.4L32.3 49.8L34.6 48.8L35.9 47.7L37.0 46.7L39.1 45.6L40.1 44.9L41.6 43.3L42.6 41.9L43.4 41.0L44.4 39.5L44.4 37.7L43.4 36.7L43.5 34.5L43.6 32.6L44.3 31.1L46.0 29.2L46.5 27.1L48.7 24.9L49.9 23.5L51.5 22.5L55.3 21.1L57.5 20.1L58.8 19.4L61.6 15.2L63.7 10.5L64.8 9.8L66.6 9.2L67.3 10.8L69.5 12.6L72.1 13.2L73.9 12.8L75.4 12.6L77.0 12.9L78.7 12.4L79.7 13.1L82.0 13.4ZM352.2 260.7L353.6 263.0L354.3 264.0L355.0 266.6L355.6 269.0L355.7 271.5L356.3 273.7L356.9 274.8L356.8 277.3L356.2 278.5L354.7 278.2L354.3 277.0L352.9 276.7L353.1 278.3L353.3 279.9L353.8 281.8L353.3 282.9L352.5 284.1L351.8 285.7L352.0 287.9L351.3 291.4L350.5 293.8L349.7 295.5L349.0 297.6L348.4 299.8L347.9 301.1L347.4 302.4L346.7 304.7L346.1 307.1L345.2 309.6L343.9 312.5L343.5 314.3L342.9 316.9L342.2 318.9L341.3 321.5L340.7 323.1L340.0 324.9L339.2 325.9L337.6 326.8L335.9 326.9L333.4 327.8L332.2 328.5L329.7 329.0L327.7 327.8L325.9 327.4L324.8 326.7L323.6 326.0L323.0 324.2L321.8 322.7L321.7 320.7L321.7 318.9L321.6 317.2L320.3 315.1L319.6 312.4L319.6 310.7L320.0 309.3L320.8 307.1L322.4 306.2L323.0 304.5L323.8 303.5L324.7 302.0L325.2 300.8L325.7 298.3L325.5 296.4L324.7 295.2L324.6 293.5L324.0 292.3L323.5 289.3L323.1 287.5L325.6 282.9L325.7 280.7L328.2 280.1L329.5 279.2L331.2 279.2L332.1 278.4L333.9 278.1L335.5 278.7L335.8 277.2L337.4 276.0L338.4 275.2L339.2 276.2L339.5 274.8L340.5 273.7L341.3 272.5L341.5 274.1L342.5 272.7L344.1 272.3L343.1 270.8L344.0 269.2L343.6 267.8L344.5 266.7L345.6 267.4L346.3 266.4L347.5 265.9L348.4 265.0L349.0 263.3L348.7 261.6L349.6 260.1L350.5 258.9L351.3 259.7L352.2 260.7Z"/></g><g fill="none" stroke="#e1b95d" stroke-opacity=".3" stroke-width=".7"><path id="af-lines" d="M144 39L144 37L143 34L142 32L142 29L140 28L138 27L137 25L136 24L134 22L134 19L135 18L136 17L138 15L138 13L138 11L138 9L138 6L139 5L139 4M157 74L156 72L155 70L152 69L150 68L148 68L147 66L145 63L144 61L144 60L145 59L146 56L145 54L146 52L146 48L146 45L145 43L144 41L143 39L144 39M117 96L119 96L123 95L125 95L127 93L129 92L131 90L132 88L135 86L138 85L141 83L143 82L146 80L149 79L151 77L154 75L157 74M70 66L71 67L73 68L74 69L76 70L78 71L79 72L81 74L83 75L85 76L86 77L88 78L90 79L91 80L93 81L95 82L96 84L98 85L100 86L101 87L103 89L104 90L106 91L108 92L110 92L111 93L112 95L111 97L113 97L115 97L117 96M49 54L51 55L53 56L55 58L57 59L59 60L61 61L63 62L65 63L67 65L70 66M49 52L49 54M83 13L85 15L86 17L86 19L86 21L87 24L88 26L89 27L88 29L86 29L84 29L82 29L79 29L77 31L75 31L75 34L74 35L72 36L70 37L68 38L67 40L66 40L63 41L61 41L60 42L58 42L56 43L53 44L52 45L50 46L49 48L49 51L49 52M158 226L160 224L160 222L161 221L163 220M163 220L161 219L160 220L158 221L157 222M216 288L214 286L213 285L211 283L210 283L209 281L209 278L209 274L209 271L209 268L209 264L211 264L214 264L218 264L219 263L219 261L219 258L220 256L219 253L219 253M156 286L158 285L160 286L161 285L164 284L165 285L167 286L170 286L173 286L177 286L181 286L185 286L187 286L190 287L192 288L194 289L197 289L200 289L202 290L204 289L208 289L211 289L215 288L216 288M219 253L217 253L215 254L213 254L211 254L210 253L211 251L210 248L209 247L208 244L209 241L208 238L208 236L207 234L203 234L201 233L200 232L197 233L196 234L195 236L194 238L192 237L189 238L187 238L185 237L184 236L183 234L183 232L182 230L181 228L180 227L176 227L173 227L171 227L168 227L166 226L164 227L163 227M99 139L99 142L101 144L102 145L102 147L103 149L103 152L103 154L103 158L103 160L103 162L104 163L103 164M107 134L106 136L105 137L103 137L101 137L100 139L99 139M113 135L112 134L110 132L107 132L107 134M109 163L109 161L109 158L109 155L109 153L109 150L110 149L111 148L112 146L113 145L113 142L115 141L114 139L113 137L113 135M247 311L246 311L245 309L243 309L240 308L239 307L239 305L239 303L236 303L236 301L233 299L231 298L230 295L229 294L228 292L227 290L226 289L226 289M199 325L200 326L202 329L203 331L202 333L202 335L204 336L206 336L208 335L210 333L212 332L213 330L214 328L215 328L217 328L219 329L220 329L222 330L225 330L227 330L228 328L229 326L231 324L232 324L234 322L235 320L236 318L238 318L239 317L240 315L242 314L245 313L246 312L247 311M226 289L224 289L222 290L220 290L219 291L217 292L216 290L213 290L209 291L207 291L204 291L204 294L204 299L204 303L204 307L204 310L201 310L199 310L199 313L199 316L199 319L199 322L199 325L199 325M94 138L97 139L99 139M81 147L80 145L80 142L80 140L80 139L83 139L86 139L89 139L91 139L93 138L94 138M66 142L68 143L69 144L70 145L72 146L74 145L76 144L78 145L79 146L81 147M96 119L93 118L91 118L89 119L87 120L85 121L84 122L82 122L80 123L79 124L78 125L77 127L75 127L73 127L73 130L72 131L71 133L69 134L67 135L67 137L66 138L66 141L66 142M107 134L106 133L106 130L103 130L101 129L100 128L101 127L100 125L98 125L97 123L96 121L96 119L96 119M248 219L250 218L251 217L252 216L253 214L255 213L254 211L253 210L254 209M246 210L247 212L247 214L247 216L247 218L248 219M254 209L251 209L250 210L248 211L246 210L246 210M168 128L168 130L170 132L171 133L170 135L170 137L168 138L166 139L165 141L164 143L164 144L163 146L162 148L161 150L160 151L159 152L158 155L157 156L156 158L155 160L155 161L153 163L152 161L150 160L149 160L146 161L145 162L143 163L142 165L141 167L140 169L140 170L139 171M175 157L174 154L173 152L172 150L170 149L169 148L168 146L168 145L171 144L173 144L175 144L174 142L173 141L173 138L173 136L173 134L172 132L171 130L170 129L168 128M179 184L178 182L178 181L176 179L175 178L174 177L173 176L173 173L171 172L171 170L170 168L171 166L171 164L172 162L173 160L174 158L175 157M164 185L166 185L169 185L171 185L173 186L176 186L178 187L178 185L179 184M154 185L157 184L159 184L162 184L164 184L164 185M146 184L148 185L151 185L154 185M237 169L236 168L235 166L234 165L232 164L232 162L230 160L228 158L226 157L226 155L224 154L222 153L220 152L220 151M191 178L192 175L191 173L194 171L195 170L198 170L200 171L201 172L204 173L206 174L209 174L211 175L212 173L214 171L216 172L218 171L221 170L223 170L226 170L227 168L231 169L233 170L235 169L237 169M179 184L180 182L180 180L181 178L183 178L185 177L187 177L189 178L191 177L191 178M214 139L212 139L210 140L208 141L207 143L206 144L204 146L203 147L200 149L198 149L196 149L193 150L194 151L193 152L192 153L189 154L187 155L185 155L184 156L182 157L181 155L179 156L177 157L175 157M220 151L218 151L217 149L217 147L218 145L217 143L216 142L214 140L214 139M214 139L214 137L213 136L212 134L211 132L211 130L209 130L209 128L210 127L210 125L211 123L212 122L211 121L213 119L213 118L214 116L215 114L217 114L219 113L219 111L219 109L219 106L219 104L219 102L219 99L219 97L219 95M165 125L167 127L168 128M173 76L173 79L174 82L174 84L176 87L177 90L177 92L176 95L176 98L176 101L176 103L175 106L175 108L174 110L171 112L169 114L168 116L166 118L166 120L165 121L165 125M219 95L217 93L214 92L212 91L209 90L207 89L204 87L202 86L199 85L197 84L194 82L192 81L189 80L187 79L184 77L182 76L179 75L178 74L176 75L173 76M164 185L163 187L164 189L166 189L168 189L169 190L169 193L168 193L167 195L167 197L169 198L170 199L170 201L170 203L169 206L168 207L167 209L166 207L165 208L162 208L161 206L159 207L157 209L155 208L155 210L156 212L157 213L156 215L155 214L153 215L153 216M163 220L164 221L166 220L167 219L169 218L170 220L171 221L172 221L173 219L175 218L177 217L178 216L179 214L179 212L179 209L179 207L181 206L182 203L183 202L184 201L186 200L187 199L187 196L188 193L188 190L189 188L189 186L189 183L191 181L191 179L191 178M219 253L221 254L222 256L224 255L226 255L226 256L228 257L230 258L232 258L234 258L235 256L237 258L238 260L241 260L242 261L243 263L245 264L246 266L248 265L249 266L250 264L250 261L248 259L246 260L245 259L243 258L242 256L243 254L244 252L243 249L243 246L242 244L244 243L245 241L247 240L249 239L252 239L255 239M255 178L254 177L252 175L250 174L249 172L247 173L244 173L242 174L241 173L239 172L238 170L237 169M248 203L248 201L249 199L249 197L250 195L250 193L252 191L253 190L256 187L257 186L256 184L254 183L255 181L255 179L255 178M246 210L245 209L246 208L246 205L247 204L248 203M255 239L254 237L253 235L252 233L250 231L249 230L248 229L249 226L248 224L247 222L248 219L248 219M78 170L79 169M66 142L64 142L62 143L62 140L61 141L59 142L58 143L56 142L54 143L53 143M79 169L80 168L79 167L78 164L78 163L78 160L79 159L80 156L81 154L81 152L81 149L81 147L81 147M51 157L51 159L51 161L52 163L54 164L54 165L56 167L56 169L55 171L55 173L55 173M53 143L52 145L53 147L54 148L53 150L55 152L53 152L52 153L53 154L52 156L51 157L51 157M318 139L319 137L320 136M315 131L314 133L313 134L312 136L312 139L315 139L317 139L318 139M319 130L317 131L315 131L315 131M225 82L229 82L232 82L236 82L240 82L244 82L248 82L252 82L256 82L258 81L259 82L262 82L266 82L269 82L273 82L276 82L280 82L283 82L286 82M225 31L224 33L224 35L224 38L223 39L224 41L224 43L225 45L225 48L225 50L225 52L225 55L225 57L225 59L225 62L225 64L225 66L225 69L225 71L225 73L225 76L225 78L225 80L225 82M145 191L147 191L150 191L153 191L154 189L154 187L154 185M295 102L294 104L293 105L291 105L290 106L288 107L287 108L287 110L286 113L285 114L285 116L284 118L284 120L285 122M285 122L287 122L288 121L290 122L291 121L292 119L293 120L294 121L296 121L299 121L301 121L303 121L305 122L308 123L308 125L310 126L311 127L312 128L314 130L315 131M261 331L261 333L262 336M262 336L261 337L258 338L256 337L255 335L255 334L256 332L257 330L259 331L261 331M272 147L272 149L272 151L270 152L268 152L267 154L267 156L269 156L271 157L272 158L273 160L274 161L276 163L277 166L277 167L278 167M285 122L284 124L283 126L283 128L282 130L280 131L279 133L277 135L277 137L276 139L274 139L273 141L273 143L272 144L272 147L272 147M344 154L341 154L337 154L335 153L333 152L330 151L328 151L325 150L323 149L321 147L320 146L319 144L317 143L317 141L318 139L318 139M312 175L314 174L317 174L318 172L320 171L323 170L325 170L328 171L329 169L331 168L334 165L335 164L336 162L337 161L339 160L341 157L343 156L344 154M278 167L281 168L281 171L282 173L285 173L288 174L290 175L292 177L295 177L297 178L300 178L302 177L304 175L307 174L308 175L310 176L312 175M7 128L9 128L12 128L14 126L16 126L18 126L20 127L22 127L20 126L18 125L17 124L14 125L11 125L9 125M101 164L100 163L98 162L97 161L98 158L97 157L98 154L97 151L97 149L97 147L96 146L96 144L96 142L94 141L95 139L94 138M26 149L27 148L29 147L30 145L32 145L34 144L36 144L37 145L38 147L39 148L39 150L39 152L41 152M23 130L23 132L23 134L21 135L19 136L18 137L17 138L16 139M35 132L33 132L31 132L29 131L27 131L25 130L23 130M53 143L52 142L51 140L50 139L51 137L50 136L49 135L48 132L47 131L45 132L44 133L42 133L40 134L38 133L36 134L35 133L35 132M41 152L44 152L45 153L46 155L46 157L47 158L49 158L50 156L51 157M23 130L20 130L17 130L15 131L12 131L10 132L8 132M271 174L272 176L273 177L274 180L275 181L276 183L276 185L276 188L276 189L274 190L273 192L272 194L271 196L271 200L271 201M278 167L276 169L275 171L273 172L271 174M311 205L309 202L308 201L308 198L308 193L308 189L308 184L308 181L310 179L311 177L312 175M271 201L273 202L275 204L278 205L280 206L282 207L284 208L287 210L289 211L290 212L290 214L292 215L293 217L295 218L296 219L298 220L299 220M244 353L246 352L246 350L247 349L246 347L245 346L243 345L241 345L240 346L238 347L237 348L236 350L236 352L237 354L239 355L240 355L242 353L244 353L244 353M41 152L41 154L39 155L38 157L37 158L35 159L35 160M154 23L154 26L154 28L152 29L150 30L149 31L148 32L148 35L147 37L146 38L145 39L144 39M219 95L219 92L222 92L224 92L225 89L225 87L225 84L225 82M157 74L160 74L162 75L165 76L167 77L168 78L170 78L173 76M275 259M275 259M266 245L267 246L268 248L269 249L270 251L269 252L268 254L267 255L268 257L268 260L266 262L266 264L265 266L266 268L267 269M276 256L275 255L275 253L275 251L274 249L273 247L272 246L270 246L268 246L266 245L266 245M267 269L268 270L270 272L272 271L274 272L274 274L274 277L273 278L274 280L275 281L276 283L277 285L278 283L278 281L280 280L281 278L281 275L281 273L280 271L279 270L278 268L277 267L275 266L274 264L274 262L273 260L274 258L275 256L276 256M31 119L31 121L32 123L32 125L33 127L35 127L35 129L35 131L35 132M70 66L65 66L62 66L60 67L61 70L61 72L61 75L62 78L62 80L62 83L63 85L63 88L63 91L63 93L64 96L64 98L64 101L65 103L65 106L65 109L66 111L67 113L66 115L63 115L60 115L56 115L53 115L50 115L47 115L45 116L43 116L40 116L38 117L37 116L35 115L33 116L33 118L32 119L31 119M96 119L98 118L100 117L103 117L106 116L109 116L110 116L113 116L114 115L115 113L116 111L116 109L117 106L117 103L117 100L117 97L117 96M9 114L9 112L10 110L13 110L15 110L17 109L19 109L21 111L23 112L25 112L25 114L26 115L28 116L29 118L30 119L31 119M49 54L49 57L49 59L48 61L46 61L43 61L40 61L37 61L34 61L32 61L32 64L32 67L32 70L32 73L31 74L29 75L28 76L26 77L27 80L27 82L27 85L24 85L21 85L19 85L17 85L14 85L12 85L9 85L7 85L6 87L6 88M253 277L254 279L257 279L259 280L261 281L263 282L265 283L266 285L266 287L266 290L266 292L265 294L265 296L265 298L266 299L266 301L265 303L264 304L263 306L262 308L260 310L259 311L257 313M267 269L266 269L264 270L262 271L260 271L258 272L255 273L253 273L252 274L252 276L253 277M305 250L304 252L302 253L300 253L297 254L295 255L293 255L291 256L290 257L288 257L285 257L283 257L281 256L280 256L276 256M262 336L264 336L266 336M257 313L258 315L259 317L259 319L260 321L261 323L261 325L261 327L261 330L261 331M226 289L225 287L221 287L218 287L216 288M180 345L182 344L182 342L184 343L185 345L187 346L189 346L191 346L194 346L195 345L197 344L199 343L199 341L199 339L199 336L199 334L199 332L199 329L199 327L199 325M113 135L114 133L114 130L116 129L116 126L118 125L120 124L122 125L125 124L127 125L129 126L130 128L132 128L135 127L139 128L140 129L142 129L145 129L146 128L148 127L152 127L154 127L157 127L159 128L160 127L162 126L164 125L165 125M253 202L252 203L250 204L248 203M254 209L255 208L255 206L255 204L253 202L253 202M257 313L255 312L253 312L250 311L247 311L247 311M255 178L256 177L258 177L260 176L261 178L263 177L265 176L268 177L270 175L271 174M220 151L222 150L223 148L224 146L224 144L225 142L229 142L230 143L233 147L235 146L239 146L240 148L245 148L245 146L248 145L249 144L250 143L253 144L254 145L257 145L259 143L260 142L263 139L263 137L261 134L265 134L267 133L267 135L267 140L269 141L271 143L271 146L272 147L272 147M255 239L255 240L258 241L259 242L261 243L263 244L264 244L266 245M271 201L269 201L266 201L263 201L260 201L257 201L255 201L253 202M226 289L228 289L231 289L233 290L235 289L236 288L238 286L240 284L242 283L244 282L245 280L246 279L248 278L251 277L253 277"/></g><g fill="#e1b95d" fill-opacity=".95"><path id="af-zim" d="M257.3 312.5L256.2 312.0L255.4 312.0L254.3 312.0L253.0 312.2L251.6 312.0L250.1 311.4L248.9 311.2L247.4 311.4L246.7 310.9L245.8 310.7L245.5 310.1L245.6 309.4L244.1 308.9L243.0 308.6L241.2 308.3L240.5 308.2L239.7 307.1L239.4 306.6L238.6 305.8L238.6 305.0L238.7 304.0L238.6 303.1L238.3 302.6L237.5 302.5L236.5 302.5L236.4 301.2L236.0 300.6L234.6 300.0L233.4 299.5L232.3 298.7L231.1 297.8L230.3 296.8L229.6 295.3L228.9 293.8L228.6 293.0L227.5 291.9L227.2 291.5L226.9 290.9L226.4 290.2L225.9 289.5L226.0 288.6L227.0 288.8L228.0 288.7L229.1 289.4L230.6 289.2L231.6 289.3L232.8 289.8L233.9 289.9L235.1 289.4L236.3 288.2L237.3 287.1L238.3 285.8L239.0 284.8L239.9 283.9L241.1 283.2L242.3 282.7L244.2 282.0L244.6 281.4L244.7 280.0L245.0 279.2L245.7 278.7L246.9 278.1L248.0 277.7L249.2 277.4L250.6 277.4L251.9 277.4L252.7 278.2L252.8 279.1L253.9 279.2L255.5 279.3L257.1 279.4L258.1 280.0L259.4 280.4L260.7 281.5L262.3 281.6L263.4 281.9L264.3 282.3L264.9 282.8L265.7 282.9L265.6 283.8L265.6 284.6L266.1 285.7L266.1 286.7L266.0 288.4L266.0 290.1L266.1 291.0L265.9 292.2L265.7 292.9L265.5 293.6L264.8 293.9L264.8 294.8L265.3 295.1L265.4 296.1L265.1 296.9L265.4 297.7L265.7 298.3L266.1 299.0L266.3 299.7L265.6 301.2L265.1 301.9L264.5 302.7L263.8 303.2L263.5 304.4L262.9 306.0L263.3 306.8L262.0 307.9L261.1 308.9L260.5 309.6L259.7 310.4L258.8 311.2L258.1 312.0L257.3 312.5Z"/></g></svg><p class="pic-note">City picture made with AI. Not a real place.</p><div class="hero-card-wrap">
+      <aside class="node-card" aria-label="Our first brief">
+        <div class="node-card-top"><span class="label">Our first brief</span><span class="status built">Published</span></div>
+        <h2>US$270 a month.<br>About US$2 left.</h2>
+        <svg class="money" viewBox="0 0 375 137" role="img" aria-label="270 squares, one for each dollar. 174 are food, 50 are rent, 44 are kombi, 2 are left."><defs><pattern id="sq" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="11" height="11" rx="2" fill="#fff"/></pattern><mask id="mk"><rect width="378" height="140" fill="url(#sq)"/></mask></defs><g mask="url(#mk)"><rect x="0" y="0" width="378" height="14" fill="#C8A96E"/><rect x="0" y="14" width="378" height="14" fill="#C8A96E"/><rect x="0" y="28" width="378" height="14" fill="#C8A96E"/><rect x="0" y="42" width="378" height="14" fill="#C8A96E"/><rect x="0" y="56" width="378" height="14" fill="#C8A96E"/><rect x="0" y="70" width="378" height="14" fill="#C8A96E"/><rect x="0" y="84" width="168" height="14" fill="#C8A96E"/><rect x="168" y="84" width="210" height="14" fill="#F5EDD8"/><rect x="0" y="98" width="378" height="14" fill="#F5EDD8"/><rect x="0" y="112" width="112" height="14" fill="#F5EDD8"/><rect x="112" y="112" width="266" height="14" fill="#00D4FF"/><rect x="0" y="126" width="350" height="14" fill="#00D4FF"/><rect x="350" y="126" width="28" height="14" fill="#00FF88"/></g></svg>
+        <div class="node-status-list">
+          <div class="node-status-row"><span><i class="sw" style="background:#C8A96E"></i>Basic food for five</span><span>US$174</span></div>
+          <div class="node-status-row"><span><i class="sw" style="background:#F5EDD8"></i>One room, Budiriro</span><span>US$50</span></div>
+          <div class="node-status-row"><span><i class="sw" style="background:#00D4FF"></i>Kombi, US$1 a trip</span><span>US$44</span></div>
+          <div class="node-status-row"><span><i class="sw" style="background:#00FF88"></i>What is left</span><span>US$2</span></div>
         </div>
-        <div class="hstat">
-          <div class="hstat-num bebas">9</div>
-          <div class="hstat-label mono">AI Agents</div>
-        </div>
-        <div class="hstat">
-          <div class="hstat-num bebas">54+</div>
-          <div class="hstat-label mono">Nations</div>
-        </div>
-        <div class="hstat">
-          <div class="hstat-num bebas">1.4B</div>
-          <div class="hstat-label mono">People</div>
-        </div>
+        <p class="fine">Minimum wage for jobs with no employment council, one earner, cheapest published prices we could find, checked December 2026. Before electricity, school fees or medicine.</p>
+        <a class="btn primary" href="briefs/us2-left/">Read it, with sources <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      </aside></div>
+    </div>
+    <div class="truth-rail">
+      <div class="shell truth-grid">
+        <div class="truth-item"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><div><strong>Sources shown</strong><span>So you can check us</span></div></div>
+        <div class="truth-item"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg><div><strong>Gaps shown</strong><span>We say what we do not know</span></div></div>
+        <div class="truth-item"><svg class="ic" aria-hidden="true"><use href="#i-user-check"/></svg><div><strong>A person decides</strong><span>Nothing is published automatically</span></div></div>
+        <div class="truth-item"><svg class="ic" aria-hidden="true"><use href="#i-map-pin"/></svg><div><strong>Zimbabwe first</strong><span>Small, and just starting</span></div></div>
       </div>
     </div>
-    <div class="hero-right">
-      <div class="terminal">
-        <div class="terminal-header">
-          <div class="terminal-dots">
-            <div class="tdot tdot-r"></div>
-            <div class="tdot tdot-y"></div>
-            <div class="tdot tdot-g"></div>
-          </div>
-          <span class="terminal-title mono">AKILI FINANCE — Live Terminal</span>
-          <span class="terminal-badge mono">● LIVE</span>
-        </div>
-        <div class="terminal-body">
-          <div class="t-pair">
-            <span class="t-pair-name mono">XAU/USD</span>
-            <span class="t-pair-price mono" id="goldPrice">2,312.40</span>
-            <span class="t-pair-change mono up" id="goldChange">▲ 0.84%</span>
-          </div>
-          <div class="chart-wrap">
-            <canvas id="heroChart"></canvas>
-          </div>
-          <div class="t-stats-row">
-            <div class="t-stat"><div class="t-stat-label mono">Open</div><div class="t-stat-value mono" id="tOpen">2,293</div></div>
-            <div class="t-stat"><div class="t-stat-label mono">High</div><div class="t-stat-value mono up" id="tHigh">2,318</div></div>
-            <div class="t-stat"><div class="t-stat-label mono">Low</div><div class="t-stat-value mono down" id="tLow">2,288</div></div>
-            <div class="t-stat"><div class="t-stat-label mono">Vol</div><div class="t-stat-value mono" id="tVol">1.2M</div></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+  </section>
 
-<!-- ══ TICKER ═════════════════════════════════════════ -->
-<div class="ticker">
-  <div class="ticker-inner" id="tickerInner">
-    <span class="tick-item"><span class="tick-pair mono">XAU/USD</span><span class="tick-price mono" id="t1">2,312.40</span><span class="up mono">▲ 0.84%</span></span>
-    <span class="tick-sep">◆</span>
-    <span class="tick-item"><span class="tick-pair mono">EUR/USD</span><span class="tick-price mono">1.0847</span><span class="up mono">▲ 0.12%</span></span>
-    <span class="tick-sep">◆</span>
-    <span class="tick-item"><span class="tick-pair mono">USD/ZWG</span><span class="tick-price mono">13.52</span><span class="down mono">▼ 0.15%</span></span>
-    <span class="tick-sep">◆</span>
-    <span class="tick-item"><span class="tick-pair mono">USD/ZAR</span><span class="tick-price mono">18.64</span><span class="down mono">▼ 0.33%</span></span>
-    <span class="tick-sep">◆</span>
-    <span class="tick-item"><span class="tick-pair mono">USD/KES</span><span class="tick-price mono">129.80</span><span class="up mono">▲ 0.07%</span></span>
-    <span class="tick-sep">◆</span>
-    <span class="tick-item"><span class="tick-pair mono">USD/NGN</span><span class="tick-price mono">1,582</span><span class="down mono">▼ 0.21%</span></span>
-    <span class="tick-sep">◆</span>
-    <span class="tick-item"><span class="tick-pair mono">BTC/USD</span><span class="tick-price mono">67,840</span><span class="up mono">▲ 1.42%</span></span>
-    <span class="tick-sep">◆</span>
-    <span class="tick-item"><span class="tick-pair mono">XPT/USD</span><span class="tick-price mono">971.30</span><span class="up mono">▲ 0.55%</span></span>
-    <span class="tick-sep">◆</span>
-    <!-- duplicate for seamless loop -->
-    <span class="tick-item"><span class="tick-pair mono">XAU/USD</span><span class="tick-price mono">2,312.40</span><span class="up mono">▲ 0.84%</span></span>
-    <span class="tick-sep">◆</span>
-    <span class="tick-item"><span class="tick-pair mono">EUR/USD</span><span class="tick-price mono">1.0847</span><span class="up mono">▲ 0.12%</span></span>
-    <span class="tick-sep">◆</span>
-    <span class="tick-item"><span class="tick-pair mono">USD/ZWG</span><span class="tick-price mono">13.52</span><span class="down mono">▼ 0.15%</span></span>
-    <span class="tick-sep">◆</span>
-    <span class="tick-item"><span class="tick-pair mono">USD/ZAR</span><span class="tick-price mono">18.64</span><span class="down mono">▼ 0.33%</span></span>
-    <span class="tick-sep">◆</span>
-    <span class="tick-item"><span class="tick-pair mono">USD/KES</span><span class="tick-price mono">129.80</span><span class="up mono">▲ 0.07%</span></span>
-    <span class="tick-sep">◆</span>
-    <span class="tick-item"><span class="tick-pair mono">USD/NGN</span><span class="tick-price mono">1,582</span><span class="down mono">▼ 0.21%</span></span>
-    <span class="tick-sep">◆</span>
-    <span class="tick-item"><span class="tick-pair mono">BTC/USD</span><span class="tick-price mono">67,840</span><span class="up mono">▲ 1.42%</span></span>
-    <span class="tick-sep">◆</span>
-    <span class="tick-item"><span class="tick-pair mono">XPT/USD</span><span class="tick-price mono">971.30</span><span class="up mono">▲ 0.55%</span></span>
-  </div>
-</div>
-
-<!-- ══ INTELLIGENCE ═══════════════════════════════════ -->
-<section class="section" id="intelligence">
-  <div class="container">
-    <div class="slabel reveal">Akili Finance — Live Markets</div>
-    <h2 class="section-title reveal">African Market <span class="g">Intelligence.</span></h2>
-    <div class="intel-grid">
-      <div class="chart-cards reveal">
-        <div class="chart-card">
-          <div class="cc-header">
-            <span class="cc-pair mono">USD / ZWG</span>
-            <span class="cc-price mono">13.52</span>
-            <span class="cc-change mono down">▼ 0.15%</span>
-          </div>
-          <div class="cc-chart"><canvas id="c1"></canvas></div>
-        </div>
-        <div class="chart-card">
-          <div class="cc-header">
-            <span class="cc-pair mono">USD / ZAR</span>
-            <span class="cc-price mono">18.64</span>
-            <span class="cc-change mono down">▼ 0.33%</span>
-          </div>
-          <div class="cc-chart"><canvas id="c2"></canvas></div>
-        </div>
-        <div class="chart-card">
-          <div class="cc-header">
-            <span class="cc-pair mono">USD / KES</span>
-            <span class="cc-price mono">129.80</span>
-            <span class="cc-change mono up">▲ 0.07%</span>
-          </div>
-          <div class="cc-chart"><canvas id="c3"></canvas></div>
-        </div>
+  <section class="section" id="work">
+    <div class="shell">
+      <div class="section-head reveal">
+        <div><div class="label">Our work</div><h2 class="section-title">Four pieces so far.</h2></div>
+        <p class="section-copy">Not many, on purpose. Each one is checked before it goes out. The voice in the videos is a computer voice.</p>
       </div>
-      <div class="agents-list reveal reveal-delay-2">
-        <div class="agent-item"><span class="agent-num mono">01</span><div class="agent-info"><div class="agent-name mono">INSIGHT</div><div class="agent-desc">Research & Trend Monitor — TechCabal, BBC Africa</div></div><span class="agent-badge badge-live">Live</span></div>
-        <div class="agent-item"><span class="agent-num mono">02</span><div class="agent-info"><div class="agent-name mono">DATIS</div><div class="agent-desc">Data Collection — World Bank, IMF, RBZ, ZIMSTAT</div></div><span class="agent-badge badge-build">Building</span></div>
-        <div class="agent-item"><span class="agent-num mono">03</span><div class="agent-info"><div class="agent-name mono">CIVIS</div><div class="agent-desc">System Coordinator — Digital Chamber chair</div></div><span class="agent-badge badge-plan">Phase 2</span></div>
-        <div class="agent-item"><span class="agent-num mono">04</span><div class="agent-info"><div class="agent-name mono">ECONIS</div><div class="agent-desc">Economic Simulation — inflation, forex scenarios</div></div><span class="agent-badge badge-build">Building</span></div>
-        <div class="agent-item"><span class="agent-num mono">05</span><div class="agent-info"><div class="agent-name mono">VOX</div><div class="agent-desc">Citizen Intelligence — community & diaspora</div></div><span class="agent-badge badge-plan">Phase 3</span></div>
-        <div class="agent-item"><span class="agent-num mono">06</span><div class="agent-info"><div class="agent-name mono">EDUCORE</div><div class="agent-desc">Economic Education — plain language insights</div></div><span class="agent-badge badge-plan">Phase 3</span></div>
-        <div class="agent-item"><span class="agent-num mono">07</span><div class="agent-info"><div class="agent-name mono">LUMEN</div><div class="agent-desc">Intelligence Publisher — weekly reports</div></div><span class="agent-badge badge-build">Building</span></div>
-        <div class="agent-item"><span class="agent-num mono">08</span><div class="agent-info"><div class="agent-name mono">PRAXIS</div><div class="agent-desc">Development Agent — Mbare Musika pilot</div></div><span class="agent-badge badge-plan">Phase 4</span></div>
-        <div class="agent-item"><span class="agent-num mono">09</span><div class="agent-info"><div class="agent-name mono">AURA</div><div class="agent-desc">Revenue & Sustainability — affiliates, assets</div></div><span class="agent-badge badge-plan">Phase 4</span></div>
+      <article class="alert reveal"><div><div class="label">Food safety · 20 December 2026</div><h3>Check your peanut butter today.</h3><p>The Consumer Protection Commission has recalled three brands in Zimbabwe. Lab tests found too much aflatoxin, a poison made by mould.</p>
+          <div class="alert-links"><a class="btn" href="briefs/peanut-butter-recall/">What to do, with sources <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a><a href="https://www.facebook.com/photo/?fbid=122130232431124551" rel="noopener">Facebook</a><a href="https://www.instagram.com/zimawakening/p/DhKYDzKBEnT/" rel="noopener">Instagram</a><a href="https://www.youtube.com/post/Ugkxd0IQY7UPILZP3s517fSthb59_3M5px62" rel="noopener">YouTube</a></div></div>
+          <ul aria-label="Recalled brands"><li>All in One</li><li>Chico</li><li>Nutrie Natural 1001</li></ul></article>
+      <div class="work-grid">
+        <article class="work reveal"><div class="cover c-us2" aria-hidden="true"><b>US$270</b><svg viewBox="0 0 268 98" aria-hidden="true"><path fill="#b5862c" d="M0 0h8v8h-8zM10 0h8v8h-8zM20 0h8v8h-8zM30 0h8v8h-8zM40 0h8v8h-8zM50 0h8v8h-8zM60 0h8v8h-8zM70 0h8v8h-8zM80 0h8v8h-8zM90 0h8v8h-8zM100 0h8v8h-8zM110 0h8v8h-8zM120 0h8v8h-8zM130 0h8v8h-8zM140 0h8v8h-8zM150 0h8v8h-8zM160 0h8v8h-8zM170 0h8v8h-8zM180 0h8v8h-8zM190 0h8v8h-8zM200 0h8v8h-8zM210 0h8v8h-8zM220 0h8v8h-8zM230 0h8v8h-8zM240 0h8v8h-8zM250 0h8v8h-8zM260 0h8v8h-8zM0 10h8v8h-8zM10 10h8v8h-8zM20 10h8v8h-8zM30 10h8v8h-8zM40 10h8v8h-8zM50 10h8v8h-8zM60 10h8v8h-8zM70 10h8v8h-8zM80 10h8v8h-8zM90 10h8v8h-8zM100 10h8v8h-8zM110 10h8v8h-8zM120 10h8v8h-8zM130 10h8v8h-8zM140 10h8v8h-8zM150 10h8v8h-8zM160 10h8v8h-8zM170 10h8v8h-8zM180 10h8v8h-8zM190 10h8v8h-8zM200 10h8v8h-8zM210 10h8v8h-8zM220 10h8v8h-8zM230 10h8v8h-8zM240 10h8v8h-8zM250 10h8v8h-8zM260 10h8v8h-8zM0 20h8v8h-8zM10 20h8v8h-8zM20 20h8v8h-8zM30 20h8v8h-8zM40 20h8v8h-8zM50 20h8v8h-8zM60 20h8v8h-8zM70 20h8v8h-8zM80 20h8v8h-8zM90 20h8v8h-8zM100 20h8v8h-8zM110 20h8v8h-8zM120 20h8v8h-8zM130 20h8v8h-8zM140 20h8v8h-8zM150 20h8v8h-8zM160 20h8v8h-8zM170 20h8v8h-8zM180 20h8v8h-8zM190 20h8v8h-8zM200 20h8v8h-8zM210 20h8v8h-8zM220 20h8v8h-8zM230 20h8v8h-8zM240 20h8v8h-8zM250 20h8v8h-8zM260 20h8v8h-8zM0 30h8v8h-8zM10 30h8v8h-8zM20 30h8v8h-8zM30 30h8v8h-8zM40 30h8v8h-8zM50 30h8v8h-8zM60 30h8v8h-8zM70 30h8v8h-8zM80 30h8v8h-8zM90 30h8v8h-8zM100 30h8v8h-8zM110 30h8v8h-8zM120 30h8v8h-8zM130 30h8v8h-8zM140 30h8v8h-8zM150 30h8v8h-8zM160 30h8v8h-8zM170 30h8v8h-8zM180 30h8v8h-8zM190 30h8v8h-8zM200 30h8v8h-8zM210 30h8v8h-8zM220 30h8v8h-8zM230 30h8v8h-8zM240 30h8v8h-8zM250 30h8v8h-8zM260 30h8v8h-8zM0 40h8v8h-8zM10 40h8v8h-8zM20 40h8v8h-8zM30 40h8v8h-8zM40 40h8v8h-8zM50 40h8v8h-8zM60 40h8v8h-8zM70 40h8v8h-8zM80 40h8v8h-8zM90 40h8v8h-8zM100 40h8v8h-8zM110 40h8v8h-8zM120 40h8v8h-8zM130 40h8v8h-8zM140 40h8v8h-8zM150 40h8v8h-8zM160 40h8v8h-8zM170 40h8v8h-8zM180 40h8v8h-8zM190 40h8v8h-8zM200 40h8v8h-8zM210 40h8v8h-8zM220 40h8v8h-8zM230 40h8v8h-8zM240 40h8v8h-8zM250 40h8v8h-8zM260 40h8v8h-8zM0 50h8v8h-8zM10 50h8v8h-8zM20 50h8v8h-8zM30 50h8v8h-8zM40 50h8v8h-8zM50 50h8v8h-8zM60 50h8v8h-8zM70 50h8v8h-8zM80 50h8v8h-8zM90 50h8v8h-8zM100 50h8v8h-8zM110 50h8v8h-8zM120 50h8v8h-8zM130 50h8v8h-8zM140 50h8v8h-8zM150 50h8v8h-8zM160 50h8v8h-8zM170 50h8v8h-8zM180 50h8v8h-8zM190 50h8v8h-8zM200 50h8v8h-8zM210 50h8v8h-8zM220 50h8v8h-8zM230 50h8v8h-8zM240 50h8v8h-8zM250 50h8v8h-8zM260 50h8v8h-8zM0 60h8v8h-8zM10 60h8v8h-8zM20 60h8v8h-8zM30 60h8v8h-8zM40 60h8v8h-8zM50 60h8v8h-8zM60 60h8v8h-8zM70 60h8v8h-8zM80 60h8v8h-8zM90 60h8v8h-8zM100 60h8v8h-8zM110 60h8v8h-8z"/><path fill="#171106" d="M120 60h8v8h-8zM130 60h8v8h-8zM140 60h8v8h-8zM150 60h8v8h-8zM160 60h8v8h-8zM170 60h8v8h-8zM180 60h8v8h-8zM190 60h8v8h-8zM200 60h8v8h-8zM210 60h8v8h-8zM220 60h8v8h-8zM230 60h8v8h-8zM240 60h8v8h-8zM250 60h8v8h-8zM260 60h8v8h-8zM0 70h8v8h-8zM10 70h8v8h-8zM20 70h8v8h-8zM30 70h8v8h-8zM40 70h8v8h-8zM50 70h8v8h-8zM60 70h8v8h-8zM70 70h8v8h-8zM80 70h8v8h-8zM90 70h8v8h-8zM100 70h8v8h-8zM110 70h8v8h-8zM120 70h8v8h-8zM130 70h8v8h-8zM140 70h8v8h-8zM150 70h8v8h-8zM160 70h8v8h-8zM170 70h8v8h-8zM180 70h8v8h-8zM190 70h8v8h-8zM200 70h8v8h-8zM210 70h8v8h-8zM220 70h8v8h-8zM230 70h8v8h-8zM240 70h8v8h-8zM250 70h8v8h-8zM260 70h8v8h-8zM0 80h8v8h-8zM10 80h8v8h-8zM20 80h8v8h-8zM30 80h8v8h-8zM40 80h8v8h-8zM50 80h8v8h-8zM60 80h8v8h-8zM70 80h8v8h-8z"/><path fill="#007d99" d="M80 80h8v8h-8zM90 80h8v8h-8zM100 80h8v8h-8zM110 80h8v8h-8zM120 80h8v8h-8zM130 80h8v8h-8zM140 80h8v8h-8zM150 80h8v8h-8zM160 80h8v8h-8zM170 80h8v8h-8zM180 80h8v8h-8zM190 80h8v8h-8zM200 80h8v8h-8zM210 80h8v8h-8zM220 80h8v8h-8zM230 80h8v8h-8zM240 80h8v8h-8zM250 80h8v8h-8zM260 80h8v8h-8zM0 90h8v8h-8zM10 90h8v8h-8zM20 90h8v8h-8zM30 90h8v8h-8zM40 90h8v8h-8zM50 90h8v8h-8zM60 90h8v8h-8zM70 90h8v8h-8zM80 90h8v8h-8zM90 90h8v8h-8zM100 90h8v8h-8zM110 90h8v8h-8zM120 90h8v8h-8zM130 90h8v8h-8zM140 90h8v8h-8zM150 90h8v8h-8zM160 90h8v8h-8zM170 90h8v8h-8zM180 90h8v8h-8zM190 90h8v8h-8zM200 90h8v8h-8zM210 90h8v8h-8zM220 90h8v8h-8zM230 90h8v8h-8zM240 90h8v8h-8z"/><path fill="#0a8f55" d="M250 90h8v8h-8zM260 90h8v8h-8z"/></svg></div><div class="work-body"><div class="label">Cost of living · 1 min</div><h3>What is left of US$270 in Harare?</h3><p>Food, one room and the kombi, at the cheapest published prices we could find. Then about US$2.</p><div class="links"><a href="briefs/us2-left/" rel="noopener">Read the brief</a><a href="https://www.youtube.com/shorts/y0O4vFXZ2Cc" rel="noopener">YouTube</a><a href="https://www.facebook.com/reel/2067405143935548" rel="noopener">Facebook</a><a href="https://www.instagram.com/zimawakening/reel/DhIvnjQBoNx/" rel="noopener">Instagram</a></div></div></article>
+        <article class="work reveal"><div class="cover c-ai" aria-hidden="true"><b>Ask it. Then check it.</b><svg viewBox="0 0 200 92" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"><path stroke="#7be9ff" d="M12 10h88a8 8 0 0 1 8 8v36a8 8 0 0 1-8 8H42L24 78V62H12a8 8 0 0 1-8-8V18a8 8 0 0 1 8-8z"/><path stroke="#7be9ff" d="M24 28h62M24 44h40"/><circle stroke="#f1d491" cx="150" cy="40" r="24"/><path stroke="#f1d491" d="m168 58 22 22M140 40l8 8 14-15"/></svg></div><div class="work-body"><div class="label">AI and trust · 6 min</div><h3>Do we need AI in Africa? And who should you trust with it?</h3><p>Where AI was properly tested in Africa, how often it gets things wrong, and how to check it. Sources are under the YouTube video.</p><div class="links"><a href="https://www.youtube.com/watch?v=xUsFI-SRBzA" rel="noopener">YouTube</a><a href="https://www.facebook.com/reel/1185817207248919" rel="noopener">Facebook</a><a href="https://www.instagram.com/zimawakening/reel/DhIuPjrpusU/" rel="noopener">Instagram</a></div></div></article>
+        <article class="work reveal"><div class="cover c-ub" aria-hidden="true"><b>I am because we are.</b><svg viewBox="0 0 200 92" aria-hidden="true"><circle cx="192.0" cy="46.0" r="5" fill="#7dffc0"/><circle cx="188.3" cy="57.0" r="5" fill="#7dffc0"/><circle cx="177.4" cy="67.1" r="5" fill="#7dffc0"/><circle cx="160.2" cy="75.5" r="5" fill="#7dffc0"/><circle cx="138.2" cy="81.5" r="5" fill="#7dffc0"/><circle cx="113.1" cy="84.6" r="5" fill="#7dffc0"/><circle cx="86.9" cy="84.6" r="5" fill="#7dffc0"/><circle cx="61.8" cy="81.5" r="5" fill="#7dffc0"/><circle cx="39.8" cy="75.5" r="5" fill="#7dffc0"/><circle cx="22.6" cy="67.1" r="5" fill="#7dffc0"/><circle cx="11.7" cy="57.0" r="5" fill="#7dffc0"/><circle cx="8.0" cy="46.0" r="5" fill="#7dffc0"/><circle cx="11.7" cy="35.0" r="5" fill="#7dffc0"/><circle cx="22.6" cy="24.9" r="5" fill="#7dffc0"/><circle cx="39.8" cy="16.5" r="5" fill="#7dffc0"/><circle cx="61.8" cy="10.5" r="5" fill="#7dffc0"/><circle cx="86.9" cy="7.4" r="5" fill="#7dffc0"/><circle cx="113.1" cy="7.4" r="5" fill="#7dffc0"/><circle cx="138.2" cy="10.5" r="5" fill="#7dffc0"/><circle cx="160.2" cy="16.5" r="5" fill="#7dffc0"/><circle cx="177.4" cy="24.9" r="5" fill="#7dffc0"/><circle cx="188.3" cy="35.0" r="5" fill="#7dffc0"/><circle cx="162.0" cy="46.0" r="5" fill="#f1d491"/><circle cx="156.6" cy="56.6" r="5" fill="#f1d491"/><circle cx="141.5" cy="65.3" r="5" fill="#f1d491"/><circle cx="119.2" cy="70.7" r="5" fill="#f1d491"/><circle cx="93.5" cy="71.9" r="5" fill="#f1d491"/><circle cx="69.0" cy="68.5" r="5" fill="#f1d491"/><circle cx="49.8" cy="61.3" r="5" fill="#f1d491"/><circle cx="39.4" cy="51.4" r="5" fill="#f1d491"/><circle cx="39.4" cy="40.6" r="5" fill="#f1d491"/><circle cx="49.8" cy="30.7" r="5" fill="#f1d491"/><circle cx="69.0" cy="23.5" r="5" fill="#f1d491"/><circle cx="93.5" cy="20.1" r="5" fill="#f1d491"/><circle cx="119.2" cy="21.3" r="5" fill="#f1d491"/><circle cx="141.5" cy="26.7" r="5" fill="#f1d491"/><circle cx="156.6" cy="35.4" r="5" fill="#f1d491"/><circle cx="130.0" cy="46.0" r="5" fill="#fff"/><circle cx="121.2" cy="54.5" r="5" fill="#fff"/><circle cx="100.0" cy="58.0" r="5" fill="#fff"/><circle cx="78.8" cy="54.5" r="5" fill="#fff"/><circle cx="70.0" cy="46.0" r="5" fill="#fff"/><circle cx="78.8" cy="37.5" r="5" fill="#fff"/><circle cx="100.0" cy="34.0" r="5" fill="#fff"/><circle cx="121.2" cy="37.5" r="5" fill="#fff"/></svg></div><div class="work-body"><div class="label">Who we are · 1 min</div><h3>What is ubuntu all about?</h3><p>One person knows what bread cost them today. Ask a hundred, and you start to see what it costs across Harare.</p><div class="links"><a href="https://www.youtube.com/shorts/FYryrtEQtQQ" rel="noopener">YouTube</a><a href="https://www.facebook.com/reel/1408186271224176" rel="noopener">Facebook</a><a href="https://www.instagram.com/zimawakening/reel/DhION3WsvcT/" rel="noopener">Instagram</a></div></div></article>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ══ AICIS ══════════════════════════════════════════ -->
-<section class="section aicis-section" id="aicis">
-  <div class="container">
-    <div class="aicis-inner">
-      <div class="reveal">
-        <div class="slabel">Civic Intelligence Engine</div>
-        <h2 class="section-title">AICIS.<br><span class="g">Zimbabwe</span><br>Data.</h2>
-        <p style="color:var(--dim);margin:1.5rem 0;line-height:1.85;font-size:.95rem">The Artificial Intelligence Civic Intelligence System monitors Zimbabwe's economic, political and social data — making it publicly accessible to citizens, journalists and policymakers in real time.</p>
-        <p style="color:var(--dim);margin-bottom:2rem;line-height:1.85;font-size:.95rem">Sources: Reserve Bank of Zimbabwe, ZIMSTAT, World Bank, IMF, Zimbabwe Herald, African Development Bank.</p>
-        <a href="https://t.me/UbuntuIntelligence" target="_blank" class="btn-primary">Follow AICIS Updates →</a>
+  <section class="section evidence" id="prices">
+    <div class="shell ask">
+      <div class="reveal"><div class="label">We need you for the next one</div><h2 class="section-title">What did you pay this week?</h2>
+        <p class="section-copy">Our first brief used published prices. Now we want the real ones. Comment with the price, the shop or route, and your area. US$ or ZiG, both are fine.</p>
+        <p class="section-copy">When enough people answer, we will show the middle price, the lowest, the highest, and how many people answered. Please do not post your phone number or anything private.</p>
+        <div class="hero-actions"><a class="btn primary" href="https://www.facebook.com/photo/?fbid=122130191637124551" rel="noopener">Comment on Facebook <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a><a class="btn" href="https://www.instagram.com/zimawakening/p/DhI7xKHBnqT/" rel="noopener">On Instagram <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a><a class="btn" href="https://www.youtube.com/@ZimAwakening/posts" rel="noopener">On YouTube <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
       </div>
-      <div class="reveal reveal-delay-2">
-        <div class="pipeline">
-          <div style="font-family:'Space Mono',monospace;font-size:.65rem;color:var(--dim);letter-spacing:.1em;text-transform:uppercase;margin-bottom:1.5rem">Intelligence Pipeline</div>
-          <div class="pipe-steps">
-            <div class="pipe-step">
-              <div class="pipe-circle mono">01</div>
-              <div class="pipe-label mono">Data</div>
-              <div class="pipe-sub">RBZ · World Bank · ZIMSTAT</div>
-            </div>
-            <div class="pipe-step">
-              <div class="pipe-circle mono">02</div>
-              <div class="pipe-label mono">Analysis</div>
-              <div class="pipe-sub">INSIGHT + ECONIS agents</div>
-            </div>
-            <div class="pipe-step">
-              <div class="pipe-circle mono">03</div>
-              <div class="pipe-label mono">Synthesis</div>
-              <div class="pipe-sub">Claude AI processing</div>
-            </div>
-            <div class="pipe-step">
-              <div class="pipe-circle mono">04</div>
-              <div class="pipe-label mono">Publish</div>
-              <div class="pipe-sub">LUMEN to Telegram</div>
-            </div>
-            <div class="pipe-step">
-              <div class="pipe-circle mono">05</div>
-              <div class="pipe-label mono">Impact</div>
-              <div class="pipe-sub">Citizens · Traders · Policy</div>
-            </div>
-          </div>
+      <ul class="prices reveal"><li>Mealie-meal, 10kg <b>US$ ?</b></li><li>Cooking oil, 2 litres <b>US$ ?</b></li><li>Bread, one loaf <b>US$ ?</b></li><li>Kombi, one trip <b>US$ ?</b></li></ul>
+    </div>
+  </section>
+
+  <section class="section" id="where">
+    <div class="shell place">
+      <div class="reveal"><div class="label">Where we work</div><h2 class="section-title">We are starting in Zimbabwe.</h2>
+        <p class="section-copy">Our first brief is about Harare. We want to hear from the rest of the country too: towns, farms and growth points.</p>
+        <p class="section-copy">Other countries come later, when this works here.</p></div>
+      <figure class="maps reveal"><svg class="zmap" viewBox="0 0 760 517" role="img" aria-label="Map of Zimbabwe with Harare marked. A small map of Africa shows where Zimbabwe is."><rect width="760" height="517" fill="#0a0e12"/><g fill="#151c23" stroke="#2f3b45" stroke-width="1.5" stroke-linejoin="round"><path d="M476 -20L469 -18L459 -16L453 -15L445 -12L440 -10L433 -7L428 -4L423 -2L418 -1L417 4L420 15L422 18L424 19L426 23L427 28L428 31L427 34L428 38L426 42L422 41L418 41L414 40L410 40L405 41L397 39L393 40L388 41L384 42L381 42L376 44L369 45L355 52L353 54L350 56L347 60L342 61L338 63L336 66L336 69L335 74L336 79L334 82L335 87L334 91L333 94L330 97L328 99L325 100L300 109L296 112L290 117L285 119L276 123L272 125L270 128L262 140L260 148L258 151L255 154L249 160L233 177L232 180L230 184L228 186L224 189L221 189L218 191L211 193L207 194L205 196L201 194L198 192L195 191L187 187L182 187L178 186L176 184L173 186L170 187L168 189L162 191L155 190L154 187L151 184L149 182L145 180L142 180L139 181L135 182L128 182L125 181L122 181L119 179L116 176L113 175L112 172L109 171L108 169L106 167L104 165L101 163L98 162L92 161L89 160L83 159L80 160L78 161L75 161L72 160L69 159L67 158L62 159L58 158L54 159L48 160L44 161L38 162L33 163L28 164L23 165L18 166L12 167L7 168L5 167L2 163L-1 162L-4 162L-7 161L-8 157L-11 156L-14 153L-15 150L-18 146L-20 -20Z"/><path d="M496 537L497 522L493 508L490 500L487 491L484 481L481 473L487 469L491 466L494 462L497 459L500 455L503 452L506 448L509 445L513 442L516 438L519 435L522 431L525 428L529 424L532 421L535 417L538 414L541 410L544 407L547 404L549 401L552 403L547 395L546 392L550 385L553 381L554 379L554 370L553 363L554 357L556 355L561 355L565 353L567 349L569 345L573 341L576 337L577 334L577 330L578 326L581 324L581 322L585 321L585 314L586 311L587 306L585 304L583 302L583 299L581 297L579 299L575 299L575 296L575 288L574 285L571 285L571 281L573 276L575 273L577 263L576 260L574 257L568 257L566 255L566 252L568 250L566 245L572 242L577 242L579 241L580 238L580 234L578 230L577 227L579 224L582 223L585 221L584 218L586 216L588 214L586 211L583 209L582 207L584 204L581 194L581 190L582 188L581 185L582 181L585 178L585 173L586 168L585 165L582 163L581 160L585 153L586 151L585 148L583 145L582 138L581 135L578 130L575 124L579 119L581 116L583 109L579 109L573 108L569 109L567 108L566 104L558 99L549 95L542 93L538 92L526 92L519 91L518 87L514 84L509 79L506 77L496 76L493 75L490 74L487 73L485 71L483 68L481 66L474 64L470 65L467 65L465 67L461 66L458 64L449 64L440 64L435 64L429 64L428 59L428 52L428 46L428 41L426 36L428 31L427 28L426 24L425 20L422 18L420 15L418 7L417 1L423 -2L428 -4L433 -7L440 -10L445 -12L453 -15L459 -16L468 -18L475 -20L676 -20L678 -15L678 -11L678 -6L680 -3L681 0L679 3L679 6L679 13L680 17L678 21L676 22L675 26L672 29L670 33L671 37L670 41L666 47L663 48L660 51L659 54L660 59L663 60L669 66L670 69L669 74L671 81L674 83L678 84L680 89L683 92L685 95L690 98L691 101L695 104L696 107L699 109L700 111L703 112L704 114L708 116L711 116L713 119L713 123L711 126L708 128L710 133L714 136L720 136L723 136L724 133L724 130L725 126L722 125L723 121L724 118L723 114L723 109L721 107L719 105L716 103L714 98L719 95L720 90L721 87L721 84L723 79L724 77L728 73L732 72L735 74L738 73L745 71L752 68L754 65L753 61L754 57L755 48L755 42L756 34L756 29L755 19L753 14L753 9L756 2L758 -2L760 -7L757 -20L780 -20L780 248L777 249L774 248L774 244L771 245L768 249L765 250L762 252L759 252L757 253L749 260L748 262L744 266L743 268L740 271L738 275L736 277L732 282L726 288L719 294L713 300L710 301L706 305L703 306L702 308L698 310L696 309L695 305L691 302L689 301L686 297L684 295L683 293L680 292L678 294L681 294L683 297L687 303L690 303L692 307L691 311L688 312L691 312L691 316L691 319L691 322L692 326L692 329L688 329L685 330L690 333L689 336L688 339L686 341L685 344L686 347L689 349L686 353L689 352L691 355L694 356L696 359L697 362L698 364L703 363L705 366L706 368L706 373L708 374L708 378L712 378L713 381L712 383L711 387L709 389L709 392L709 395L711 397L709 399L710 403L713 394L713 399L713 407L715 412L719 418L722 424L722 432L724 439L725 444L726 452L724 469L724 473L728 475L729 478L730 474L732 472L730 470L729 467L730 462L731 458L732 455L734 453L736 454L737 466L738 461L739 458L738 466L739 471L735 483L735 491L737 504L738 507L741 506L740 511L736 519L735 522L735 527L735 531L733 537ZM734 418L735 424L733 433L731 430L732 426L734 418Z"/><path d="M118 178L116 184L116 187L118 191L120 196L124 199L127 203L129 208L131 211L132 215L137 221L139 222L143 227L147 230L149 234L149 239L152 243L159 250L161 255L160 259L160 263L162 265L164 268L165 271L171 287L172 289L175 291L181 292L183 294L182 297L185 298L188 301L190 303L194 304L196 305L197 307L199 310L203 311L205 313L208 315L212 316L219 319L223 319L227 321L228 323L232 324L235 325L239 334L240 341L239 351L244 349L251 349L255 350L259 349L263 350L266 353L265 357L266 365L265 372L264 375L264 381L263 386L266 391L271 395L273 398L274 400L276 403L277 405L280 411L281 414L283 417L285 419L289 420L293 421L301 421L305 422L310 425L316 424L321 424L324 426L327 427L335 431L341 432L344 433L347 434L346 439L345 443L346 448L348 450L353 451L358 451L360 454L365 459L359 458L356 459L347 461L345 462L343 465L342 471L340 475L336 475L334 477L330 479L323 482L319 482L316 484L311 483L306 483L302 485L299 488L295 489L293 492L293 496L290 497L287 499L286 503L285 506L281 507L280 509L279 514L277 515L272 517L270 518L271 521L269 524L265 523L263 525L259 526L258 528L257 532L255 534L251 535L249 536L246 537L-20 537L-20 193L-12 192L-7 192L-3 191L1 192L2 196L4 199L6 201L7 204L10 205L12 207L14 209L15 212L15 216L16 219L18 222L21 221L23 219L31 212L34 209L36 207L37 204L40 203L44 201L46 199L50 197L53 193L57 192L60 193L62 190L66 188L69 191L73 195L76 195L78 193L81 189L84 187L86 185L89 183L92 181L98 179L101 180L105 179L108 180L112 177L118 178Z"/><path d="M243 537L246 536L250 536L254 535L256 533L258 531L258 527L260 524L265 523L267 525L270 521L270 518L275 516L279 514L280 509L281 507L284 506L286 503L286 500L289 499L291 497L293 495L295 489L299 488L301 486L304 484L311 483L315 484L317 482L321 482L328 479L332 478L334 476L339 476L341 472L341 466L344 463L346 461L354 460L357 458L362 459L366 459L370 457L374 457L377 456L382 455L390 455L394 458L398 459L403 460L406 462L409 463L412 465L416 465L420 466L422 468L427 468L430 468L433 466L439 467L442 468L445 466L453 465L457 465L460 465L467 467L470 468L473 467L476 469L478 470L482 472L484 481L487 491L490 500L493 508L497 520L496 537Z"/><path d="M-20 173L-13 172L-0 169L5 169L9 168L15 167L20 166L25 164L30 163L36 162L41 161L46 160L51 159L55 158L61 158L65 158L69 159L72 160L75 161L78 161L80 160L83 159L89 160L92 161L96 161L99 163L101 164L105 165L106 167L108 170L112 172L113 175L116 176L118 177L112 177L110 180L106 180L102 180L100 178L94 181L90 182L88 184L84 187L81 189L78 193L76 195L73 195L71 193L68 189L64 188L61 193L57 192L53 193L50 197L48 198L44 201L41 202L37 204L36 207L34 209L32 212L25 218L22 221L19 222L16 219L15 216L15 212L13 210L12 207L10 205L8 203L6 202L4 199L2 196L1 194L-0 191L-7 192L-12 192L-19 193Z"/><path d="M757 -20L758 -8L758 -2L756 2L753 9L753 14L755 19L756 27L756 34L755 42L755 48L754 57L753 61L754 65L752 68L748 71L739 73L737 75L734 73L731 72L724 77L723 79L721 81L721 85L720 89L720 93L714 98L715 101L716 104L719 105L722 108L723 113L724 116L723 119L723 123L724 126L724 130L724 133L723 136L720 136L714 136L711 135L708 130L710 127L713 125L713 121L713 117L709 116L706 116L703 113L700 111L699 109L696 107L695 104L692 101L690 98L686 95L684 93L681 91L678 84L674 83L671 81L669 76L670 69L669 66L664 61L661 59L660 57L660 52L662 49L665 47L670 41L671 37L670 33L671 30L673 27L675 24L677 22L680 19L679 13L678 8L679 5L680 1L680 -3L678 -6L678 -11L678 -15L676 -19Z"/><path d="M-20 -20L-20 146L-16 149L-14 153L-11 156L-8 157L-7 161L-4 162L-1 162L2 163L5 166L-0 169L-13 172L-20 173L-20 -20Z"/></g><path d="M118 178L120 179L122 181L125 181L127 182L133 182L135 182L139 181L142 180L144 180L147 181L150 183L151 184L154 185L154 188L155 190L158 191L162 191L165 190L168 189L169 187L171 186L173 186L175 184L177 185L181 186L182 187L185 187L187 187L192 190L195 191L197 192L199 193L201 194L204 196L207 194L209 193L216 190L220 189L224 189L226 188L228 186L230 184L232 181L232 178L249 160L255 154L258 151L260 148L261 142L262 140L270 128L272 125L276 123L285 119L290 117L296 112L300 109L322 100L325 100L328 99L329 98L332 95L334 92L335 89L334 84L334 82L336 79L335 77L335 74L336 72L336 69L335 68L336 66L338 63L340 61L342 61L345 61L347 60L348 57L350 56L352 55L355 52L368 46L374 45L378 42L381 42L383 42L388 41L391 41L393 40L397 39L402 41L405 41L407 41L410 40L412 40L414 40L416 41L418 41L420 40L422 41L424 42L428 41L428 46L428 52L428 59L429 64L435 64L440 64L449 64L456 64L458 64L461 66L463 68L465 67L467 65L470 65L471 64L474 64L480 65L482 66L484 70L486 71L487 73L489 74L491 74L493 75L496 76L506 77L509 79L513 83L516 86L518 87L518 90L519 91L526 92L538 92L542 93L549 95L558 99L565 102L566 105L567 108L569 109L571 108L577 109L580 109L581 108L583 109L581 116L580 118L575 123L578 130L581 135L582 138L583 142L583 145L584 148L586 149L586 152L585 153L582 158L581 159L582 162L583 164L585 165L587 167L585 171L585 173L585 176L585 178L584 179L582 181L581 183L582 186L582 189L581 192L581 194L583 201L584 204L582 206L583 209L586 211L588 214L586 216L584 218L585 220L584 222L581 223L579 224L577 226L577 228L578 230L580 234L580 238L579 241L577 242L574 242L566 245L567 249L568 250L566 251L566 254L567 257L572 256L574 257L575 259L576 261L577 263L575 271L575 273L573 276L571 278L571 281L571 283L571 286L574 285L575 287L575 293L575 296L574 298L576 299L579 299L581 297L583 297L582 301L584 303L586 304L586 308L586 311L585 314L585 319L585 321L582 321L581 324L580 325L578 329L577 331L577 334L576 336L573 341L569 345L567 349L565 353L564 355L561 355L558 355L556 355L554 357L553 360L553 363L554 370L555 376L554 379L553 381L550 385L545 391L547 393L552 402L549 401L547 404L544 407L541 410L538 414L535 417L532 421L529 424L525 428L522 431L519 435L516 438L513 442L509 445L506 448L503 452L500 455L497 459L494 462L491 466L487 469L482 472L480 470L478 470L476 469L474 467L471 468L467 467L460 465L457 465L455 465L453 465L446 466L443 467L441 467L435 466L432 467L430 468L427 468L422 468L420 467L419 465L416 465L413 465L411 465L409 463L406 463L405 461L403 460L401 459L398 459L394 458L391 455L386 455L382 455L380 456L377 456L376 458L371 457L368 458L366 459L360 455L359 453L358 451L353 451L350 451L348 450L346 448L345 445L345 443L345 440L347 437L347 434L344 433L341 432L337 432L335 431L327 427L324 426L321 424L319 424L316 423L313 424L311 425L305 422L303 421L301 421L293 421L289 420L285 420L284 419L283 417L282 416L281 414L280 412L279 407L277 405L276 403L274 400L273 398L271 395L267 392L264 388L263 386L264 383L264 378L264 375L265 373L266 367L266 365L264 360L265 357L266 355L266 353L264 351L261 350L259 349L255 350L251 349L244 349L239 351L240 341L239 334L236 326L234 324L232 324L229 323L227 321L225 320L221 319L219 319L212 316L210 315L207 315L205 313L204 312L200 310L198 309L197 306L194 304L190 303L188 301L186 299L183 297L183 294L182 292L177 292L175 291L172 289L171 287L165 271L164 268L162 265L160 263L159 260L161 257L159 250L152 243L149 239L149 234L149 232L147 230L145 229L143 227L140 223L137 221L133 217L132 215L132 212L129 208L127 203L126 200L124 199L122 197L120 196L118 191L116 187L116 184L118 178Z" fill="#e1b95d" fill-opacity=".2" stroke="#e1b95d" stroke-width="3" stroke-linejoin="round"/><text x="247" y="70" text-anchor="middle" class="nb">Zambia</text><text x="676" y="230" text-anchor="middle" class="nb">Mozambique</text><text x="100" y="300" text-anchor="middle" class="nb">Botswana</text><text x="380" y="494" text-anchor="middle" class="nb">South Africa</text><text x="362" y="293" text-anchor="middle" class="zw">Zimbabwe</text><circle cx="467" cy="181" r="22" fill="#00d4ff" opacity=".2"/><circle cx="467" cy="181" r="9" fill="#00d4ff"/><text x="435" y="191" text-anchor="end" class="hre">Harare</text></svg><div class="inset"><svg class="amap" viewBox="-6 -6 376 392" aria-hidden="true"><use href="#af-land" fill="#2b3741"/><use href="#af-lines" fill="none" stroke="#0a0e12" stroke-width="1.6"/><use href="#af-zim" fill="#e1b95d"/></svg></div></figure>
+    </div>
+  </section>
+
+  <section class="section trust" id="about">
+    <div class="shell">
+      <div class="section-head reveal">
+        <div><div class="label">Why trust us</div><h2 class="section-title">Do not trust us.<br>Check us.</h2></div>
+        <p class="section-copy">We are a small independent project, not a public authority. So we show our sources, and we say what we do not know. <strong>Try it: tap a number from our US$2 piece.</strong></p>
+      </div>
+      <div class="check reveal" id="check">
+        <div class="nums" role="tablist" aria-label="Numbers from our US$2 piece"><button class="num" type="button" role="tab" id="num0" aria-controls="proof0" aria-selected="true" tabindex="0"><b>US$270</b><span>The wage</span></button><button class="num" type="button" role="tab" id="num1" aria-controls="proof1" aria-selected="false" tabindex="-1"><b>US$174</b><span>Food for five</span></button><button class="num" type="button" role="tab" id="num2" aria-controls="proof2" aria-selected="false" tabindex="-1"><b>US$50</b><span>One room</span></button><button class="num" type="button" role="tab" id="num3" aria-controls="proof3" aria-selected="false" tabindex="-1"><b>US$44</b><span>The kombi</span></button></div>
+        <div class="proofs">
+          <article class="proof on" id="proof0" role="tabpanel" aria-labelledby="num0"><h3>Minimum wage for jobs with no employment council</h3>
+            <div class="trail"><div><span class="mark"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></span><h4>Where it came from</h4><p>NewZimbabwe, 16 June 2026</p><a href="https://www.newzimbabwe.com/zimbabwe-sets-domestic-workers-minimum-wage-at-us90/" rel="noopener">Open the source <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div><div><span class="mark"><svg class="ic" aria-hidden="true"><use href="#i-pencil-line"/></svg></span><h4>How we got it</h4><p>One month at the new minimum. It was US$150 before.</p></div><div class="weak"><span class="mark"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></span><h4>What is weak about it</h4><p>We could not find the official gazette notice. Informal workers have no such minimum.</p></div></div></article>
+          <article class="proof" id="proof1" role="tabpanel" aria-labelledby="num1"><h3>The cheapest basic food for five people, one month</h3>
+            <div class="trail"><div><span class="mark"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></span><h4>Where it came from</h4><p>AllInZimbabwe, quoting ZIMSTAT, July 2026</p><a href="https://www.allinzimbabwe.com/zig-inflation-slows-to-3-2-percent-in-july-as-zimstat-puts-the-poverty-line-at-zwg1347/" rel="noopener">Open the source <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div><div><span class="mark"><svg class="ic" aria-hidden="true"><use href="#i-pencil-line"/></svg></span><h4>How we got it</h4><p>ZiG 923.17 a person × 5 people = ZiG 4,616. At ZiG 26.5 to the dollar, that is US$174.</p></div><div class="weak"><span class="mark"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></span><h4>What is weak about it</h4><p>It is for the whole country, not Harare, and it is from July.</p></div></div></article>
+          <article class="proof" id="proof2" role="tabpanel" aria-labelledby="num2"><h3>One room in Budiriro, one month</h3>
+            <div class="trail"><div><span class="mark"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></span><h4>Where it came from</h4><p>Propertyzone suburb guide, 2026</p><a href="https://www.propzone.co.zw/en/knowledge-base/suburb-guides/budiriro-suburb-guide/" rel="noopener">Open the source <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div><div><span class="mark"><svg class="ic" aria-hidden="true"><use href="#i-pencil-line"/></svg></span><h4>How we got it</h4><p>The lowest price the guide gives for a room.</p></div><div class="weak"><span class="mark"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></span><h4>What is weak about it</h4><p>It is a property website, not a survey. Many rooms will cost more.</p></div></div></article>
+          <article class="proof" id="proof3" role="tabpanel" aria-labelledby="num3"><h3>Going to work and back, one month</h3>
+            <div class="trail"><div><span class="mark"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></span><h4>Where it came from</h4><p>CITE, on Zimbabwe Situation, August 2026</p><a href="https://www.zimbabwesituation.com/news/govt-rules-out-transport-fare-controls-despite-commuter-concerns-citezw/" rel="noopener">Open the source <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div><div><span class="mark"><svg class="ic" aria-hidden="true"><use href="#i-pencil-line"/></svg></span><h4>How we got it</h4><p>2 trips a day × 22 days × US$1.</p></div><div class="weak"><span class="mark"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></span><h4>What is weak about it</h4><p>Some areas pay US$2 a trip. Then it is US$88, and the money runs out.</p></div></div></article>
         </div>
-        <div style="margin-top:2.5rem;background:var(--earth);border:1px solid var(--border);padding:1.25rem;border-radius:2px">
-          <div style="font-family:'Space Mono',monospace;font-size:.65rem;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.75rem">AICIS — Live Data Sources</div>
-          <div style="display:flex;flex-wrap:wrap;gap:.5rem">
-            <span style="font-family:'Space Mono',monospace;font-size:.62rem;color:var(--green);background:rgba(0,255,136,.06);border:1px solid rgba(0,255,136,.2);padding:.2rem .55rem;border-radius:2px">RBZ</span>
-            <span style="font-family:'Space Mono',monospace;font-size:.62rem;color:var(--green);background:rgba(0,255,136,.06);border:1px solid rgba(0,255,136,.2);padding:.2rem .55rem;border-radius:2px">World Bank</span>
-            <span style="font-family:'Space Mono',monospace;font-size:.62rem;color:var(--cyan);background:rgba(0,212,255,.06);border:1px solid rgba(0,212,255,.15);padding:.2rem .55rem;border-radius:2px">ZIMSTAT</span>
-            <span style="font-family:'Space Mono',monospace;font-size:.62rem;color:var(--cyan);background:rgba(0,212,255,.06);border:1px solid rgba(0,212,255,.15);padding:.2rem .55rem;border-radius:2px">IMF</span>
-            <span style="font-family:'Space Mono',monospace;font-size:.62rem;color:var(--dim);background:rgba(139,105,20,.1);border:1px solid var(--border);padding:.2rem .55rem;border-radius:2px">AfDB</span>
-            <span style="font-family:'Space Mono',monospace;font-size:.62rem;color:var(--dim);background:rgba(139,105,20,.1);border:1px solid var(--border);padding:.2rem .55rem;border-radius:2px">Zim Herald</span>
-          </div>
-        </div>
+      </div>
+      <div class="rules">
+        <article class="rule ai reveal"><svg class="ic" aria-hidden="true"><use href="#i-book-open-check"/></svg><h3>We use AI, and we say so</h3><p>AI helps us research and make videos. It also made the city picture on this page. It can be wrong, so its work is checked against the source.</p></article>
+        <article class="rule person reveal"><svg class="ic" aria-hidden="true"><use href="#i-user-check"/></svg><h3>A person decides</h3><p>No piece is published until a person says yes.</p></article>
+        <article class="rule tips reveal"><svg class="ic" aria-hidden="true"><use href="#i-activity"/></svg><h3>No trading tips</h3><p>This is public information. It is not financial, legal or medical advice.</p></article>
+      </div>
+      <div class="vows reveal">
+        <div class="vow-list"><h3>What we promised in public</h3>
+          <ul><li><svg class="ic" aria-hidden="true"><use href="#i-pencil-line"/></svg>We correct our mistakes where everyone can see.</li><li><svg class="ic" aria-hidden="true"><use href="#i-message-circle"/></svg>We look into the problems you send us.</li><li><svg class="ic" aria-hidden="true"><use href="#i-route"/></svg>We will try one small solution with real people, and publish the result even if it fails.</li></ul></div>
+        <div class="tally"><b>0</b><p>corrections logged so far, as of 20 December 2026</p><a href="#contact">Found a mistake? Tell us <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ══ ZIM AWAKENING ══════════════════════════════════ -->
-<section class="section zim-section" id="zim">
-  <div class="container">
-    <div class="zim-header reveal">
-      <div class="zim-badge"><span class="live-dot"></span>Zimbabwe Flagship Node — Live</div>
-      <h2 class="section-title">Zim <span class="g">Awakening.</span></h2>
-      <p style="color:var(--dim);max-width:540px;margin:.75rem auto 0;font-size:.95rem">Zimbabwe's AI awakening has begun. The first live node in the Ubuntu Intelligence continental network — posting every hour, autonomously, with no human intervention.</p>
+  <section class="section chamber" id="chamber">
+    <div class="shell">
+      <div class="section-head reveal">
+        <div><div class="label">The Digital Chamber</div><h2 class="section-title">Six seats. One table.</h2></div>
+        <p class="section-copy">Five seats are for AI helpers with one job each. The last is a person, who decides. <strong>Only the listening runs on its own, twice a day when our computer is on.</strong> Follow our US$2 piece around the table: each step was done by hand, with AI tools helping.</p>
+      </div>
+      <div class="council reveal" id="council">
+        <div class="table" role="tablist" aria-label="The six seats of the Digital Chamber">
+          <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="39" fill="none" stroke="rgba(255,255,255,.2)" stroke-width=".5"/><circle class="run" cx="50" cy="50" r="39" fill="none" stroke="#00d4ff" stroke-width="1.1" stroke-linecap="round" pathLength="6" stroke-dasharray="0 6" transform="rotate(-90 50 50)"/><circle cx="50" cy="50" r="22" fill="#15212a" stroke="rgba(225,185,93,.6)" stroke-width=".5"/></svg>
+          <div class="middle" aria-hidden="true"><span id="midVerb">Listen</span></div>
+          <button class="seat" type="button" role="tab" id="seat0" aria-controls="job0" aria-selected="true" tabindex="0" style="left:50.0%;top:11.0%"><span class="dot"><svg class="ic" aria-hidden="true"><use href="#i-messages-square"/></svg></span><b>VOX</b></button>
+          <button class="seat" type="button" role="tab" id="seat1" aria-controls="job1" aria-selected="false" tabindex="-1" style="left:83.8%;top:30.5%"><span class="dot"><svg class="ic" aria-hidden="true"><use href="#i-database"/></svg></span><b>AICIS</b></button>
+          <button class="seat" type="button" role="tab" id="seat2" aria-controls="job2" aria-selected="false" tabindex="-1" style="left:83.8%;top:69.5%"><span class="dot"><svg class="ic" aria-hidden="true"><use href="#i-activity"/></svg></span><b>AKILI</b></button>
+          <button class="seat" type="button" role="tab" id="seat3" aria-controls="job3" aria-selected="false" tabindex="-1" style="left:50.0%;top:89.0%"><span class="dot"><svg class="ic" aria-hidden="true"><use href="#i-route"/></svg></span><b>PRAXIS</b></button>
+          <button class="seat" type="button" role="tab" id="seat4" aria-controls="job4" aria-selected="false" tabindex="-1" style="left:16.2%;top:69.5%"><span class="dot"><svg class="ic" aria-hidden="true"><use href="#i-file-text"/></svg></span><b>LUMEN</b></button>
+          <button class="seat human" type="button" role="tab" id="seat5" aria-controls="job5" aria-selected="false" tabindex="-1" style="left:16.2%;top:30.5%"><span class="dot"><svg class="ic" aria-hidden="true"><use href="#i-user-check"/></svg></span><b>A person</b></button>
+        </div>
+        <div class="jobs">
+          <article class="job on" id="job0" role="tabpanel" aria-labelledby="seat0"><div class="job-top"><span class="step">1 of 6: Listen</span><span class="state test">Being tested</span></div><h3>VOX</h3><p class="does">Hears the problem from people living with it.</p><dl><dt>In our US$2 piece</dt><dd>We chose the question by hand: can a minimum wage feed a family in Harare? Nobody had sent us one yet.</dd><dt>Today</dt><dd>It reads public comments on Zimbabwean news sites, without saving names. It is still waiting for its first message from you.</dd></dl></article>
+          <article class="job" id="job1" role="tabpanel" aria-labelledby="seat1"><div class="job-top"><span class="step">2 of 6: Find</span><span class="state test">Being tested</span></div><h3>AICIS</h3><p class="does">Looks for public facts, and notes where each one came from.</p><dl><dt>In our US$2 piece</dt><dd>We opened the sources one by one. One price list was thrown out: it showed today’s date, but its prices were from January 2025.</dd><dt>Today</dt><dd>It reads 14 Zimbabwean news and public information feeds, twice a day. The sources are still opened and checked by hand.</dd></dl></article>
+          <article class="job" id="job2" role="tabpanel" aria-labelledby="seat2"><div class="job-top"><span class="step">3 of 6: Explain</span><span class="state pause">Paused</span></div><h3>AKILI</h3><p class="does">Turns money matters into plain words.</p><dl><dt>In our US$2 piece</dt><dd>A US$270 wage became 270 squares, one for each dollar. You can see where they go.</dd><dt>Today</dt><dd>It used to post market prices. We are changing it to explain money in daily life.</dd></dl></article>
+          <article class="job" id="job3" role="tabpanel" aria-labelledby="seat3"><div class="job-top"><span class="step">4 of 6: Act</span><span class="state wait">Waiting</span></div><h3>PRAXIS</h3><p class="does">Finds something small that people can do.</p><dl><dt>In our US$2 piece</dt><dd>Three things to check this week: your wage, the rate you are paid at, and what your kombi costs a month.</dd><dt>Today</dt><dd>It is waiting for its first real problem. Until then it says “nothing to report”.</dd></dl></article>
+          <article class="job" id="job4" role="tabpanel" aria-labelledby="seat4"><div class="job-top"><span class="step">5 of 6: Write</span><span class="state wait">Waiting</span></div><h3>LUMEN</h3><p class="does">Puts it together so anyone can read it.</p><dl><dt>In our US$2 piece</dt><dd>One page with every source, a short video, and a message to share on WhatsApp.</dd><dt>Today</dt><dd>We removed its ready-made text. Now it says “nothing to report” unless there is something real to write.</dd></dl></article>
+          <article class="job" id="job5" role="tabpanel" aria-labelledby="seat5"><div class="job-top"><span class="step">6 of 6: Decide</span><span class="state on">Working now</span></div><h3>A person</h3><p class="does">Reads it and says yes or no.</p><dl><dt>In our US$2 piece</dt><dd>Our founder looked at it and said yes. Only then did it go out.</dd><dt>Today</dt><dd>Nothing is published without this yes.</dd></dl></article>
+        </div>
+      </div>
+      <div class="council-foot reveal"><button class="btn" type="button" id="councilPlay" hidden>Pause</button><a class="btn primary" href="#contact">Give VOX its first problem <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a><span>Checked 20 December 2026</span></div>
     </div>
-    <div class="zim-cards reveal">
-      <div class="zim-card">
-        <div class="zc-icon mono">Akili Finance</div>
-        <h3 class="bebas">Financial Intelligence</h3>
-        <p>Hourly African market intelligence — forex, gold, commodities, crypto. Branded charts with live price data from Yahoo Finance. Professional analysis generated by Claude.</p>
-        <div class="zc-stat">
-          <div class="zc-stat-num bebas">720+</div>
-          <div class="zc-stat-label mono">Posts per month</div>
-        </div>
-      </div>
-      <div class="zim-card">
-        <div class="zc-icon mono">AICIS Agent</div>
-        <h3 class="bebas">Civic Intelligence</h3>
-        <p>Zimbabwe economic data collected from RBZ, World Bank, and ZIMSTAT. Confidence scoring ensures only verified data is published. Every source is visible.</p>
-        <div class="zc-stat">
-          <div class="zc-stat-num bebas">6hr</div>
-          <div class="zc-stat-label mono">Data refresh cycle</div>
-        </div>
-      </div>
-      <div class="zim-card">
-        <div class="zc-icon mono">Diaspora Bridge</div>
-        <h3 class="bebas">Diaspora Intelligence</h3>
-        <p>Connecting 3 million Zimbabweans abroad with real-time intelligence about home. Exchange rates, economic signals, civic developments — all in one feed.</p>
-        <div class="zc-stat">
-          <div class="zc-stat-num bebas">3M</div>
-          <div class="zc-stat-label mono">Zimbabwe diaspora</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+  </section>
 
-<!-- ══ STORY ══════════════════════════════════════════ -->
-<section class="section story-section" id="story">
-  <div class="container">
-    <div class="story-inner">
-      <div class="reveal">
-        <div class="slabel">Founder's Note</div>
-        <h2 class="section-title">The <span class="g">Problem</span> Was Never Lack Of Intelligence.</h2>
-        <div class="story-quote">
-          <p class="serif">"I am because we are."</p>
-          <cite class="mono">Ubuntu — The founding principle</cite>
-        </div>
-        <div class="story-journey">
-          <span>Zimbabwe</span>
-          <span class="journey-dot"></span>
-          <span class="journey-arrow">→</span>
-          <span class="journey-dot"></span>
-          <span>United Kingdom</span>
-          <span class="journey-arrow">→</span>
-          <span class="journey-dot"></span>
-          <span>Africa</span>
-        </div>
-        <p style="font-family:'Space Mono',monospace;font-size:.72rem;color:var(--khaki);margin-top:.75rem;letter-spacing:.04em">Neo Zaire · Founder · Ubuntu Intelligence</p>
-      </div>
-      <div class="reveal reveal-delay-2">
-        <div class="story-body">
-          <p>I was not born in a boardroom, a think tank, or a venture capital office. My journey began in Zimbabwe, where I learned early that survival, innovation, and community are inseparable.</p>
-          <p>Africa is rich in people, culture, minerals, and ideas — yet poor in systems, information, and coordinated decision-making. The problem was never a lack of African intelligence. It was a lack of intelligence infrastructure.</p>
-          <p>Governments make decisions without real data. Investors operate without clear visibility. Citizens lack access to transparent information. Diaspora communities are disconnected from local development insights.</p>
-          <p>Meanwhile, the world is entering an era where data and artificial intelligence guide economies. Africa — with 1.4 billion people — cannot afford to be a passive consumer of these systems. It must build its own.</p>
-          <p>Ubuntu Intelligence is that beginning. An autonomous system that collects data, analyses trends, generates insights, and publishes intelligence — 24 hours a day, built by an African, for Africa.</p>
-        </div>
+  <section class="section submit-section" id="contact">
+    <img class="contact-bg" src="assets/images/ubuntu-intelligence-community-hero.jpg" alt="" loading="lazy">
+    <div class="shell submit-layout">
+      <div class="submit-copy reveal"><div class="label">Contact</div><h2>What should we <span>look at next?</span></h2><div class="roll" aria-hidden="true"><div><span>Water cuts?</span><span>Kombi fares?</span><span>School fees?</span><span>Clinic queues?</span><span>Bread prices?</span><span>Water cuts?</span></div></div><p>Tell us what is happening, where, and since when. A comment or a message is enough.</p><div class="submit-truth"><svg class="ic" aria-hidden="true"><use href="#i-shield-check"/></svg><span>Please do not send ID numbers, PINs, or other people’s private details. If someone is in danger, contact the emergency services, not us.</span></div></div>
+      <div class="ways reveal">
+        <a class="way fb" href="https://www.facebook.com/profile.php?id=61583736549075" rel="noopener"><span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.33-.04-1.56-.14-2.86-.14C11.93 2 10 3.66 10 6.7v2.8H7v4h3V22h4z"/></svg></span><span class="who">Facebook<small>Zim Awakening</small></span><svg class="ic go" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+        <a class="way ig" href="https://www.instagram.com/zimawakening/" rel="noopener"><span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1.2" fill="#fff" stroke="none"/></svg></span><span class="who">Instagram<small>@zimawakening</small></span><svg class="ic go" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+        <a class="way yt" href="https://www.youtube.com/@ZimAwakening" rel="noopener"><span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M8 4.8v14.4L20 12z"/></svg></span><span class="who">YouTube<small>@ZimAwakening</small></span><svg class="ic go" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
       </div>
     </div>
-  </div>
-</section>
+  </section>
+</main>
 
-<!-- ══ CTA ════════════════════════════════════════════ -->
-<section class="cta-section">
-  <div class="cta-glow"></div>
-  <div class="container">
-    <h2 class="bebas reveal">Africa's <span class="amber">Awakening</span><br>Has Begun.</h2>
-    <p class="cta-sub serif reveal reveal-delay-1">"Follow the intelligence. Join the network."</p>
-    <div class="cta-buttons reveal reveal-delay-2">
-      <a href="https://t.me/UbuntuIntelligence" target="_blank" class="btn-primary">Join Telegram →</a>
-      <a href="https://ubuntu-intelligence.vercel.app" target="_blank" class="btn-outline">Full Platform</a>
-    </div>
-  </div>
-</section>
-
-<!-- ══ FOOTER ═════════════════════════════════════════ -->
 <footer>
-  <div class="container">
-    <div class="footer-inner">
-      <span class="footer-brand bebas">Ubuntu Intelligence</span>
-      <div>
-        <div class="footer-copy mono">© 2026 Ubuntu Intelligence · Neo Zaire · Built by Africans. Everywhere.</div>
-        <div class="footer-disclaimer mono" style="margin-top:.3rem">Not financial advice. For educational and informational purposes only.</div>
-      </div>
-      <ul class="footer-links">
-        <li><a href="https://t.me/UbuntuIntelligence" target="_blank">Telegram</a></li>
-        <li><a href="#story">About</a></li>
-        <li><a href="#aicis">AICIS</a></li>
-      </ul>
-    </div>
+  <div class="shell footer-main">
+    <div><a class="brand" href="#home" aria-label="Back to the top"><img class="brand-mark" src="assets/site/logo-open.svg" width="60" height="66" alt=""><span class="brand-name">Ubuntu Intelligence</span></a><p class="footer-say">I am because we are.</p><p class="footer-mission">Built by Africans. Everywhere.</p></div>
+    <div class="footer-col"><h3>Explore</h3><ul class="footer-links"><li><a href="#work">Our work</a></li><li><a href="#prices">Share a price</a></li><li><a href="#where">Where we work</a></li></ul></div>
+    <div class="footer-col"><h3>Read</h3><ul class="footer-links"><li><a href="briefs/peanut-butter-recall/">Peanut butter recall</a></li><li><a href="briefs/us2-left/">US$270 in Harare</a></li></ul></div>
+    <div class="footer-col"><h3>About</h3><ul class="footer-links"><li><a href="#about">Why trust us</a></li><li><a href="#chamber">How it works</a></li><li><a href="#contact">Contact</a></li></ul></div>
   </div>
+  <div class="shell disclaimer"><span>Public information, not financial, legal or medical advice. We put no forms, cookies or trackers on this website.</span><span class="mono">Zimbabwe Node 01</span></div>
 </footer>
 
 <script>
-// ── SCROLL REVEAL ──
-const obs = new IntersectionObserver(entries=>{
-  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})
-},{threshold:.08})
-document.querySelectorAll('.reveal').forEach(el=>obs.observe(el))
-
-// ── CHART HELPERS ──
-function makeData(base, n, vol){
-  const d=[];let p=base;
-  for(let i=0;i<n;i++){p+=p*(Math.random()-.48)*vol;d.push(+p.toFixed(4))}
-  return d
-}
-
-const chartDefaults = {
-  responsive:true, maintainAspectRatio:false,
-  plugins:{legend:{display:false},tooltip:{enabled:false}},
-  elements:{point:{radius:0},line:{tension:.4,borderWidth:1.5}},
-  scales:{x:{display:false},y:{display:false}}
-}
-
-// ── HERO CHART ──
-const heroCtx = document.getElementById('heroChart').getContext('2d')
-const heroData = makeData(2300, 40, .004)
-new Chart(heroCtx,{
-  type:'line',
-  data:{
-    labels:Array(40).fill(''),
-    datasets:[{
-      data:heroData,
-      borderColor:'#D4A843',
-      backgroundColor:'rgba(212,168,67,.08)',
-      fill:true
-    }]
-  },
-  options:{...chartDefaults}
-})
-
-// ── SPARKLINE CHARTS ──
-const pairs=[
-  {id:'c1',base:13.52,vol:.006,color:'#FF4455',up:false},
-  {id:'c2',base:18.64,vol:.005,color:'#FF4455',up:false},
-  {id:'c3',base:129.8,vol:.004,color:'#00FF88',up:true},
-]
-pairs.forEach(p=>{
-  const ctx=document.getElementById(p.id).getContext('2d')
-  const data=makeData(p.base,24,p.vol)
-  new Chart(ctx,{
-    type:'line',
-    data:{
-      labels:Array(24).fill(''),
-      datasets:[{
-        data,
-        borderColor:p.color,
-        backgroundColor:p.up?'rgba(0,255,136,.06)':'rgba(255,68,85,.06)',
-        fill:true
-      }]
-    },
-    options:{...chartDefaults}
-  })
-})
-
-// ── LIVE PRICE ANIMATION ──
-function flicker(){
-  const el=document.getElementById('goldPrice')
-  if(!el)return
-  const base=2312.40
-  const v=(Math.random()-.5)*0.4
-  el.textContent=(base+v).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',')
-}
-setInterval(flicker,3000)
-
-// ── TICKER TIMESTAMP UPDATE ──
-function updateTicker(){
-  const now=new Date()
-  const ts=now.getHours().toString().padStart(2,'0')+':'+now.getMinutes().toString().padStart(2,'0')+' UTC'
-}
-updateTicker()
-setInterval(updateTicker,60000)
+const navToggle=document.getElementById('navToggle'),navLinks=document.getElementById('navLinks');
+navToggle.addEventListener('click',()=>navToggle.setAttribute('aria-expanded',String(navLinks.classList.toggle('open'))));
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navLinks.classList.remove('open');navToggle.setAttribute('aria-expanded','false');}));
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target);}}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>{
+  const i=Array.from(el.parentElement.children).filter(c=>c.classList.contains('reveal')).indexOf(el);
+  if(i>0)el.style.transitionDelay=Math.min(i*70,420)+'ms';
+  observer.observe(el);
+});
+(()=>{const c=document.getElementById('check'),n=[...c.querySelectorAll('.num')],p=[...c.querySelectorAll('.proof')];c.classList.add('live');
+const show=i=>{i=(i+n.length)%n.length;n.forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});p.forEach((x,k)=>x.classList.toggle('on',k===i));return i};
+n.forEach((b,k)=>{b.addEventListener('click',()=>show(k));b.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();n[show(k+d)].focus()}})})})();
+(()=>{const c=document.getElementById('council'),seats=[...c.querySelectorAll('.seat')],jobs=[...c.querySelectorAll('.job')],run=c.querySelector('.run'),mid=document.getElementById('midVerb').parentElement,play=document.getElementById('councilPlay');
+const verbs=['Listen','Find','Explain','Act','Write','Decide'],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let at=0,on=!calm,seen=false,hold=false;
+c.classList.add('live');
+const show=i=>{at=(i+6)%6;seats.forEach((b,n)=>{b.setAttribute('aria-selected',n===at);b.tabIndex=n===at?0:-1});jobs.forEach((j,n)=>j.classList.toggle('on',n===at));run.setAttribute('stroke-dasharray',at+' 6');const v=document.createElement('span');v.textContent=verbs[at];mid.replaceChildren(v)};
+const set=v=>{on=v;play.textContent=v?'Pause':'Play'};play.hidden=false;set(on);
+play.addEventListener('click',()=>set(!on));
+seats.forEach((b,n)=>{b.addEventListener('click',()=>{set(false);show(n)});b.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(d){e.preventDefault();set(false);show(n+d);seats[at].focus()}})});
+c.addEventListener('mouseenter',()=>hold=true);c.addEventListener('mouseleave',()=>hold=false);
+new IntersectionObserver(e=>seen=e[0].isIntersecting,{threshold:.35}).observe(c);
+setInterval(()=>{if(on&&seen&&!hold&&!document.hidden)show(at+1)},6500)})();
+requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.add('loaded')));
 </script>
+<noscript><style>.reveal,.way,.hero-kicker,.hero h1,.hero-copy,.hero-actions,.hero-link,.node-card,.pipeline .pipe-step,.evidence-list .evidence-row{opacity:1!important;transform:none!important}</style></noscript>
 </body>
 </html>

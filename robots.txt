@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ubuntu-intelligence.vercel.app/sitemap.xml
