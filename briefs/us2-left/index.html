@@ -79,7 +79,7 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:block;padding:1
 <section><div class="w"><h2>Where every number comes from</h2><table class="stack"><thead><tr><th>Figure</th><th>Date</th><th>Source</th></tr></thead><tbody id="src"></tbody></table>
 <p style="margin-top:18px">We assumed one earner, five people, one room, and two kombi trips a day for 22 days. ZiG is converted at 26.5 per US dollar, the rate in ZERA’s 7 December fuel prices. At a rate of 26 or 27, the US$2 becomes US$1.50 short or US$5 left, so read it as “nothing left”.</p></div></section>
 
-<footer class="ui-foot"><div class="ui-in"><a class="ui-name" href="../../"><img src="../../assets/site/logo-open.svg" width="44" height="50" alt="">Ubuntu Intelligence</a><a href="../../#about">Why trust us</a><a href="../../#contact">Found a mistake? Tell us</a><p>Public information, not financial, legal or medical advice. Built by Africans. Everywhere.</p></div></footer><script>{
+<footer class="ui-foot"><div class="ui-in"><a class="ui-name" href="../../"><img src="../../assets/site/logo-open.svg" width="44" height="50" alt="">Ubuntu Intelligence</a><a href="../../trust/">Why trust us</a><a href="../../#contact">Found a mistake? Tell us</a><p>Public information, not financial, legal or medical advice. Built by Africans. Everywhere.</p></div></footer><script>{
 const $=i=>document.getElementById(i),WAGE=270,FOOD=174,ROOM=50;
 function draw(){const f=+document.querySelector('[name=fare]:checked').value,ride=f*44,used=FOOD+ROOM+ride,left=WAGE-used;let h='';
 for(let n=0;n<Math.max(WAGE,used);n++){const c=n<FOOD?'food':n<FOOD+ROOM?'room':n<used?'ride':'';h+=n>=WAGE?'<i class="over"></i>':c?`<i style="--c:var(--${c})"></i>`:'<i class="left"></i>'}
