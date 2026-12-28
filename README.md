@@ -15,16 +15,26 @@ We take one real problem at a time, check the facts, and say plainly what we fou
 
 ## How we work
 
-- **Sources shown,** so you can check us.
+- **Sources shown.** Every number has a source and a date.
+- **Two separate sources** at least for a story. Two websites copying one report count as one.
+- **We try to prove the story wrong** before we publish it.
 - **Gaps shown.** We say what we do not know.
 - **A person decides.** Nothing is published automatically.
 - **Mistakes are corrected** where everyone can see.
 
-We are a small independent project, not a public authority.
+We are a small independent project, not a government body, a political party or a news agency. We take no side in politics. Read [how we work](https://ubuntu-intelligence.vercel.app/trust/), including our corrections log.
+
+## Who pays
+
+As of 25 December 2026, nobody pays us. Our founder pays the running costs. If that changes, we will name who pays on the [trust page](https://ubuntu-intelligence.vercel.app/trust/).
+
+## Work with us
+
+We make short, checked explainers for organisations that need people to understand something and act on it: short videos, picture cards, WhatsApp packs and one-page guides. Paid work is labelled, facts are not for sale, and we do no political campaigns. See [Work with us](https://ubuntu-intelligence.vercel.app/work-with-us/).
 
 ## How we use AI
 
-AI helps us research and make videos, and it made the city picture on the home page. It can be wrong, so its work is checked against the source.
+AI helps us research, write, draw pictures and make the voice in our videos. The voice is a computer voice. AI can be wrong, so its work is checked against the sources.
 
 The **Digital Chamber** has six seats: five AI helpers with one job each, and a person who decides. It is still being built.
 
@@ -53,6 +63,8 @@ Please do not send phone numbers, ID numbers, PINs or other people's private det
 | --- | --- |
 | `index.html` | Home page |
 | `briefs/` | One folder for each brief |
+| `trust/` | How we work: sources, AI, corrections and money |
+| `work-with-us/` | Explainers we make for organisations |
 | `assets/` | Brand files, fonts and images |
 | `404.html`, `robots.txt`, `sitemap.xml` | Site support files |
 
