@@ -58,13 +58,13 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:block;padding:1
 <div id="bars"></div></div></section>
 
 <section><div class="w two"><div><h2>Prices have slowed down. They have not come down.</h2>
-<p>Yearly inflation was 4.3% in ZiG and 3.4% in US dollars in November. That is low. It means prices are rising slowly from where they already are.</p></div>
+<p>Yearly inflation was 4.3% in ZIG and 3.4% in US dollars in November. That is low. It means prices are rising slowly from where they already are.</p></div>
 <div><h2>Fuel fell this month. Fares may not.</h2>
 <p>Petrol dropped 7 cents to US$1.98 on 7 December and diesel 3 cents to US$2.01. Diesel is still about 32% dearer than before the March increase. Government told Parliament in August that it will not control kombi fares.</p></div></div></section>
 
 <section class="dark"><div class="w"><h2>What you can check this week</h2><div class="act">
 <div><h3>Are you below the minimum?</h3><p>If no National Employment Council covers your job, Cabinet set the minimum at US$270 in June, up from US$150. Domestic workers: US$90 to US$117. If you earn less, ask your employer or a labour office about it.</p></div>
-<div><h3>Paid in ZiG? Ask for the rate.</h3><p>The official rate is about ZiG 26.5 to the dollar, but some shops price at 32 to 33. US$270 paid at 26.5 and spent at 33 buys about US$217 worth. That is US$53 gone.</p></div>
+<div><h3>Paid in ZIG? Ask for the rate.</h3><p>The official rate is about ZIG 26.5 to the dollar, but some shops price at 32 to 33. US$270 paid at 26.5 and spent at 33 buys about US$217 worth. That is US$53 gone.</p></div>
 <div><h3>Add up your own kombi month</h3><p>At US$1.50 a trip, one commuter spends US$66 a month, about a quarter of this wage. Walking one leg a day, where it is safe, saves US$33.</p></div></div></div></section>
 
 <section><div class="w two"><div><h2>What we don’t know</h2><ul class="plain">
@@ -77,7 +77,7 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:block;padding:1
 <button id="copy">Copy the price list to fill in</button></div></div></section>
 
 <section><div class="w"><h2>Where every number comes from</h2><table class="stack"><thead><tr><th>Figure</th><th>Date</th><th>Source</th></tr></thead><tbody id="src"></tbody></table>
-<p style="margin-top:18px">We assumed one earner, five people, one room, and two kombi trips a day for 22 days. ZiG is converted at 26.5 per US dollar, the rate in ZERA’s 7 December fuel prices. At a rate of 26 or 27, the US$2 becomes US$1.50 short or US$5 left, so read it as “nothing left”.</p></div></section>
+<p style="margin-top:18px">We assumed one earner, five people, one room, and two kombi trips a day for 22 days. ZIG is converted at 26.5 per US dollar, the rate in ZERA’s 7 December fuel prices. At a rate of 26 or 27, the US$2 becomes US$1.50 short or US$5 left, so read it as “nothing left”.</p></div></section>
 
 <footer class="ui-foot"><div class="ui-in"><a class="ui-name" href="../../"><img src="../../assets/site/logo-open.svg" width="44" height="50" alt="">Ubuntu Intelligence</a><a href="../../trust/">Why trust us</a><a href="../../work-with-us/">Work with us</a><a href="../../#contact">Found a mistake? Tell us</a><p>Public information, not financial, legal or medical advice. Built by Africans. Everywhere.</p></div></footer><script>{
 const $=i=>document.getElementById(i),WAGE=270,FOOD=174,ROOM=50;
@@ -88,12 +88,12 @@ $('key').innerHTML=[['food','Basic food for five',FOOD],['room','One room, Budir
 document.querySelectorAll('[name=fare]').forEach(e=>e.addEventListener('change',draw));draw();
 $('bars').innerHTML=[[255,'food','Poverty line for five people','ZIMSTAT, October'],[270,'ride','Minimum wage','Cabinet, June'],[616,'red','Family basket','Consumer Council, March. Family size not stated']].map(b=>`<div class="bar"><div style="width:${b[0]/6.16}%;background:var(--${b[1]})"></div><p><b>US$${b[0]}</b> ${b[2]}<br>${b[3]}</p></div>`).join('');
 $('src').innerHTML=[['Minimum wage, US$270; domestic workers, US$90 to US$117','16 Jun 2026','https://www.newzimbabwe.com/zimbabwe-sets-domestic-workers-minimum-wage-at-us90/','NewZimbabwe, quoting Cabinet'],
-['Food line, ZiG 923.17 a person','Jul 2026','https://www.allinzimbabwe.com/zig-inflation-slows-to-3-2-percent-in-july-as-zimstat-puts-the-poverty-line-at-zwg1347/','AllInZimbabwe, quoting ZIMSTAT'],
-['Poverty line, ZiG 1,354 a person; shop rates of 32 to 33','Oct 2026','https://www.newzimbabwe.com/zwg-annual-inflation-climbs-to-43/','NewZimbabwe, quoting ZIMSTAT'],
+['Food line, ZIG 923.17 a person','Jul 2026','https://www.allinzimbabwe.com/zig-inflation-slows-to-3-2-percent-in-july-as-zimstat-puts-the-poverty-line-at-zwg1347/','AllInZimbabwe, quoting ZIMSTAT'],
+['Poverty line, ZIG 1,354 a person; shop rates of 32 to 33','Oct 2026','https://www.newzimbabwe.com/zwg-annual-inflation-climbs-to-43/','NewZimbabwe, quoting ZIMSTAT'],
 ['Room from US$50 a month','2026','https://www.propzone.co.zw/en/knowledge-base/suburb-guides/budiriro-suburb-guide/','Propertyzone, Budiriro guide'],
 ['Kombi fares of US$1 to US$2; no fare controls','Aug 2026','https://www.zimbabwesituation.com/news/govt-rules-out-transport-fare-controls-despite-commuter-concerns-citezw/','CITE, via Zimbabwe Situation'],
 ['Family basket, US$616.43','Mar 2026','https://fingaz.co.zw/2026/06/05/transport-fuel-costs-push-family-basket-up/','Financial Gazette, quoting the Consumer Council'],
-['Inflation, 4.3% ZiG and 3.4% US$','Nov 2026','https://fingaz.co.zw/2026/11/26/inflation-remains-stable-in-november/','Financial Gazette, quoting ZIMSTAT'],
+['Inflation, 4.3% ZIG and 3.4% US$','Nov 2026','https://fingaz.co.zw/2026/11/26/inflation-remains-stable-in-november/','Financial Gazette, quoting ZIMSTAT'],
 ['Fuel prices now','7 Dec 2026','https://newsday.co.zw/article/fuel-prices-go-down','NewsDay, quoting ZERA'],
 ['Diesel at US$1.52 before the increase','Mar 2026','https://www.southertonbusinesstimes.com/post/fuel-price-hike-zimbabwe-kombi-fares','Southerton Business Times, quoting ZERA']].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td><a href="${r[2]}">${r[3]}</a></td></tr>`).join('');
 $('copy').addEventListener('click',async e=>{const t='Harare price check\nDate:\nArea:\nShop:\n10kg mealie-meal:\n2L cooking oil:\nBread:\n2kg sugar:\nOne kombi trip (from - to):';try{await navigator.clipboard.writeText(t);e.target.textContent='Copied. Paste it in WhatsApp'}catch{e.target.textContent='Copy did not work here'}});
