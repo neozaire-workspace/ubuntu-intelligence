@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>US$2 left: a minimum wage in Harare</title><link rel="canonical" href="https://ubuntu-intelligence.vercel.app/briefs/us2-left/"><meta property="og:title" content="US$2 left: a minimum wage in Harare"><meta property="og:url" content="https://ubuntu-intelligence.vercel.app/briefs/us2-left/"><meta property="og:image" content="https://ubuntu-intelligence.vercel.app/assets/site/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<title>US$1 left: a minimum wage in Harare</title><link rel="canonical" href="https://ubuntu-intelligence.vercel.app/briefs/us2-left/"><meta property="og:title" content="US$1 left: a minimum wage in Harare"><meta property="og:url" content="https://ubuntu-intelligence.vercel.app/briefs/us2-left/"><meta property="og:image" content="https://ubuntu-intelligence.vercel.app/assets/site/share.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="A one-page explainer on what a US$270 minimum wage covers in Harare in December 2026. 270 squares, one per dollar, show food, rent and kombi fares; the reader changes the fare to see what is left. Also compares two official family cost figures, lists what to check this week, what is unknown, and every source.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#F5EDD8,#080A0C);--ink:light-dark(#14110b,#f1e9d6);--soft:light-dark(#5b5138,#b3aa94);--line:light-dark(#cfc19b,#2c2a24);--band:light-dark(#14110b,#15130e);--bandink:#f5edd8;
@@ -50,7 +50,7 @@ header.w,section{background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(25
 @media(max-width:1160px){header.w,section{margin-left:12px;margin-right:12px}}
 </style></head><body><div class="ui-bar"><div class="ui-in"><a class="ui-name" href="../../"><img src="../../assets/site/logo-open.svg" width="44" height="50" alt="">Ubuntu Intelligence</a><a href="../../#work">Our work</a><a href="../../#contact">Contact</a></div></div>
 <header class="w"><div class="by">Ubuntu Intelligence · Zimbabwe · 17 December 2026</div>
-<div class="top"><div><h1>A minimum wage in Harare buys food, one room and the kombi. Then about US$2 is left.</h1>
+<div class="top"><div><h1>A minimum wage in Harare buys food, one room and the kombi. Then about US$1 is left.</h1>
 <p>Each square is one dollar of a US$270 monthly wage. We used the cheapest price we could find published each time, for a family of five with one person earning.</p>
 <fieldset><legend>What does your kombi cost, one way?</legend>
 <label><input type="radio" name="fare" id="f1" value="1" checked><span>US$1</span></label>
@@ -88,10 +88,10 @@ header.w,section{background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(25
 <button id="copy">Copy the price list to fill in</button></div></div></section>
 
 <section><div class="w"><h2>Where every number comes from</h2><table class="stack"><thead><tr><th>Figure</th><th>Date</th><th>Source</th></tr></thead><tbody id="src"></tbody></table>
-<p style="margin-top:18px">We assumed one earner, five people, one room, and two kombi trips a day for 22 days. ZIG is converted at 26.5 per US dollar, the rate in ZERA’s 7 December fuel prices. At a rate of 26 or 27, the US$2 becomes US$1.50 short or US$5 left, so read it as “nothing left”.</p></div></section>
+<p style="margin-top:18px">We assumed one earner, five people, one room, and two kombi trips a day for 22 days. ZIG is converted at 26.5 per US dollar, the rate in ZERA’s 7 December fuel prices. At a rate of 26 or 27, the US$1 becomes US$2 short or US$4.50 left, so read it as “nothing left”.</p></div></section>
 
 <footer class="ui-foot"><div class="ui-in"><a class="ui-name" href="../../"><img src="../../assets/site/logo-open.svg" width="44" height="50" alt="">Ubuntu Intelligence</a><a href="../../trust/">Why trust us</a><a href="../../work-with-us/">Work with us</a><a href="../../#contact">Found a mistake? Tell us</a><p>Public information, not financial, legal or medical advice. Built by Africans. Everywhere.</p></div></footer><script>{
-const $=i=>document.getElementById(i),WAGE=270,FOOD=174,ROOM=50;
+const $=i=>document.getElementById(i),WAGE=270,FOOD=175,ROOM=50;
 function draw(){const f=+document.querySelector('[name=fare]:checked').value,ride=f*44,used=FOOD+ROOM+ride,left=WAGE-used;let h='';
 for(let n=0;n<Math.max(WAGE,used);n++){const c=n<FOOD?'food':n<FOOD+ROOM?'room':n<used?'ride':'';h+=n>=WAGE?'<i class="over"></i>':c?`<i style="--c:var(--${c})"></i>`:'<i class="left"></i>'}
 $('grid').innerHTML=h;
@@ -99,7 +99,7 @@ $('key').innerHTML=[['food','Basic food for five',FOOD],['room','One room, Budir
 document.querySelectorAll('[name=fare]').forEach(e=>e.addEventListener('change',draw));draw();
 $('bars').innerHTML=[[255,'food','Poverty line for five people','ZIMSTAT, October'],[270,'ride','Minimum wage','Cabinet, June'],[616,'red','Family basket','Consumer Council, March. Family size not stated']].map(b=>`<div class="bar"><div style="width:${b[0]/6.16}%;background:var(--${b[1]})"></div><p><b>US$${b[0]}</b> ${b[2]}<br>${b[3]}</p></div>`).join('');
 $('src').innerHTML=[['Minimum wage, US$270; domestic workers, US$90 to US$117','16 Jun 2026','https://www.newzimbabwe.com/zimbabwe-sets-domestic-workers-minimum-wage-at-us90/','NewZimbabwe, quoting Cabinet'],
-['Food line, ZIG 923.17 a person','Jul 2026','https://www.allinzimbabwe.com/zig-inflation-slows-to-3-2-percent-in-july-as-zimstat-puts-the-poverty-line-at-zwg1347/','AllInZimbabwe, quoting ZIMSTAT'],
+['Food line, ZIG 926.32 a person','Oct 2026','https://www.zimstat.co.zw/wp-content/uploads/Macro/Prices/PDL/2026/PDL_10_2026.pdf','ZIMSTAT, Poverty Datum Lines'],
 ['Poverty line, ZIG 1,354 a person; shop rates of 32 to 33','Oct 2026','https://www.newzimbabwe.com/zwg-annual-inflation-climbs-to-43/','NewZimbabwe, quoting ZIMSTAT'],
 ['Room from US$50 a month','2026','https://www.propzone.co.zw/en/knowledge-base/suburb-guides/budiriro-suburb-guide/','Propertyzone, Budiriro guide'],
 ['Kombi fares of US$1 to US$2; no fare controls','Aug 2026','https://www.zimbabwesituation.com/news/govt-rules-out-transport-fare-controls-despite-commuter-concerns-citezw/','CITE, via Zimbabwe Situation'],
