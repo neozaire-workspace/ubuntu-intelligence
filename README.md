@@ -10,8 +10,9 @@ We take one real problem at a time, check the facts, and say plainly what we fou
 
 | Brief | Date | What it covers |
 | --- | --- | --- |
+| [Case study 001: Mbare Musika after the fire](https://ubuntu-intelligence.vercel.app/briefs/mbare-musika/) | 30 December 2026 | Case study on Mbare Musika |
 | [Check your peanut butter today](https://ubuntu-intelligence.vercel.app/briefs/peanut-butter-recall/) | 20 December 2026 | Three brands recalled for too much aflatoxin |
-| [US$2 left: a minimum wage in Harare](https://ubuntu-intelligence.vercel.app/briefs/us2-left/) | 17 December 2026 | What US$270 a month buys: food, one room and the kombi |
+| [US$1 left: a minimum wage in Harare](https://ubuntu-intelligence.vercel.app/briefs/us2-left/) | 17 December 2026 | What US$270 a month buys: food, one room and the kombi |
 
 ## How we work
 
@@ -49,7 +50,7 @@ The **Digital Chamber** has six seats: five AI helpers with one job each, and a 
 
 ## Help us
 
-- **Share a price.** Tell us what you paid, with the shop or route and your area. US$ or ZiG.
+- **Share a price.** Tell us what you paid, with the shop or route and your area. US$ or ZIG.
 - **Send us a problem.** What is happening, where, and since when.
 - **Report a mistake.** Point to the line and, if you can, a source.
 
