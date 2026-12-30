@@ -362,6 +362,31 @@ footer{background:#0c1217;border-top:1px solid rgba(225,185,93,.45)}.footer-main
 .hero-grid{display:flex;flex-direction:column;align-items:stretch;gap:0}.hero-content{display:contents}
 .hero-grid .alert-line{order:-4}.hero-grid .hero-kicker{order:-3}.hero-grid h1{order:-2}.hero-grid .hero-card-wrap{order:-1;margin-top:22px}
 .hero-grid .hero-copy{margin-top:26px}}
+
+/* dark glass */
+body{background:#0b0d10}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(8,10,13,.35),rgba(8,10,13,.35)),url(assets/images/backdrop-blur.jpg) center/cover}
+#work,#prices,#where,#about,#chamber,footer,.truth-rail{background:transparent!important}
+.node-card,.alert,.work,.prices,.proofs,.num,.rule,.tally,.vow-list,.job,.zmap,.way,.truth-rail{
+background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.04) 45%,rgba(10,12,16,.34))!important;
+border:1px solid rgba(255,255,255,.2)!important;border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.22);color:#eef0f2!important}
+.hero-card-wrap::before{display:none}
+.tally,.vow-list{padding:28px}
+.truth-rail{border-radius:0}
+.work,.proofs,.zmap{overflow:hidden}
+.alert{border-left:4px solid #ff6b61!important}
+.alert .label,.alert li{color:#f0d49a!important}
+.alert-links .btn{background:#e8e4da;border-color:#e8e4da;color:#14161a}
+.cover{background:rgba(255,255,255,.03)!important;color:#eceae4!important;border-bottom:1px solid rgba(255,255,255,.1)}.cover b{color:#eceae4!important}
+.cover svg [stroke]{stroke:#d8d4ca}.c-us2 svg path:nth-of-type(2){fill:#e9e4d8!important}
+.work:last-child .cover circle{fill:#d8d4ca}.work:last-child .cover circle:nth-of-type(3n){fill:#c8a96e}
+.work p,.section-head p,.work .links a{color:#eef0f2!important}
+.prices li{color:#eef0f2!important;border-bottom-color:rgba(255,255,255,.2)!important}.prices b{color:#f0d49a!important;border-color:#f0d49a!important}
+.proofs :is(h3,h4,p,a){color:#eef0f2!important}
+.num{border-top:4px solid var(--c)!important}.num.on,.num[aria-selected=true]{background:rgba(255,255,255,.2)!important}
+.num :is(b,span){color:#eef0f2!important}
+.rule :is(h3,p){color:#eef0f2!important}.rule>.ic{color:#f0d49a!important}
+@media(min-width:1121px){.node-card,.alert,.work,.way{backdrop-filter:blur(22px) saturate(1.5)}}
 </style>
 </head>
 <body>
