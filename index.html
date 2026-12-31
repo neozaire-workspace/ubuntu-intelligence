@@ -659,6 +659,7 @@ setInterval(()=>{if(on&&seen&&!hold&&!document.hidden)show(at+1)},6500)})();
 requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.add('loaded')));
 </script>
 <noscript><style>.reveal,.way,.hero-kicker,.hero h1,.hero-copy,.hero-actions,.hero-link,.node-card,.pipeline .pipe-step,.evidence-list .evidence-row{opacity:1!important;transform:none!important}</style></noscript>
+<style>@media(max-width:360px){.nav .brand{gap:8px}.nav .brand span,.nav .brand b,.nav .brand strong{font-size:1.05rem!important}}</style>
 <script>
 (()=>{const bar=document.createElement('div');bar.className='progress';bar.setAttribute('aria-hidden','true');document.body.append(bar);
 const move=()=>{const h=document.documentElement;bar.style.transform='scaleX('+(h.scrollTop/(h.scrollHeight-h.clientHeight||1))+')'};addEventListener('scroll',move,{passive:true});move();
