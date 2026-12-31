@@ -1,0 +1,5 @@
+{
+  "redirects": [
+    { "source": "/briefs/:path*", "destination": "https://zim-awakening.vercel.app/briefs/:path*", "permanent": false }
+  ]
+}
