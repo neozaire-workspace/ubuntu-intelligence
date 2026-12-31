@@ -1,5 +1,7 @@
 {
   "redirects": [
-    { "source": "/briefs/:path*", "destination": "https://zim-awakening.vercel.app/briefs/:path*", "permanent": false }
+    { "source": "/briefs/:slug/", "destination": "https://zim-awakening.vercel.app/briefs/:slug/", "permanent": false },
+    { "source": "/briefs/:slug/index.html", "destination": "https://zim-awakening.vercel.app/briefs/:slug/", "permanent": false },
+    { "source": "/briefs/:slug", "destination": "https://zim-awakening.vercel.app/briefs/:slug/", "permanent": false }
   ]
 }
