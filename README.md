@@ -10,9 +10,9 @@ We take one real problem at a time, check the facts, and say plainly what we fou
 
 | Brief | Date | What it covers |
 | --- | --- | --- |
-| [Case study 001: Mbare Musika after the fire](https://ubuntu-intelligence.vercel.app/briefs/mbare-musika/) | 30 December 2026 | Case study on Mbare Musika |
-| [Check your peanut butter today](https://ubuntu-intelligence.vercel.app/briefs/peanut-butter-recall/) | 20 December 2026 | Three brands recalled for too much aflatoxin |
-| [US$1 left: a minimum wage in Harare](https://ubuntu-intelligence.vercel.app/briefs/us2-left/) | 17 December 2026 | What US$270 a month buys: food, one room and the kombi |
+| [Case study 001: Mbare Musika after the fire](https://zim-awakening.vercel.app/briefs/mbare-musika/) | 30 December 2026 | Case study on Mbare Musika |
+| [Check your peanut butter today](https://zim-awakening.vercel.app/briefs/peanut-butter-recall/) | 20 December 2026 | Three brands recalled for too much aflatoxin |
+| [US$1 left: a minimum wage in Harare](https://zim-awakening.vercel.app/briefs/us2-left/) | 17 December 2026 | What US$270 a month buys: food, one room and the kombi |
 
 ## How we work
 
@@ -63,7 +63,6 @@ Please do not send phone numbers, ID numbers, PINs or other people's private det
 | Path | Contents |
 | --- | --- |
 | `index.html` | Home page |
-| `briefs/` | One folder for each brief |
 | `trust/` | How we work: sources, AI, corrections and money |
 | `work-with-us/` | Explainers we make for organisations |
 | `assets/` | Brand files, fonts and images |
